@@ -3,3 +3,4 @@
 .ground-toggle:focus-visible{outline:2px solid #E8DCC4;outline-offset:3px}
 @media print{.ground-toggle{display:none}}
 @media (max-width:760px){.ground-toggle{right:10px;bottom:10px;min-height:40px;padding:4px 12px;font-size:15px}}
+@media (max-width:760px){.ground-toggle{position:static;display:block;margin:20px auto 28px}}

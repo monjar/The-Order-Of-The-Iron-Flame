@@ -69,7 +69,11 @@ for (const [file, outName] of [["Doctrine.dc.html", "doctrine.html"], ["Embers.d
   const p = parts(file);
   const body = p.body.replace(/\s*\{\{groundCls\}\}/g, "");
   if (body.includes("{{")) throw new Error(file + " has bindings beyond groundCls");
-  writeFileSync(join(out, outName), shell({ ...p, body, scripts: '<script type="module" src="assets/site.js"></script>' }));
+  // The Doctrine is bound as a turnable book (assets/book.js); its folio stays as the no-JS and print fallback.
+  const isBook = outName === "doctrine.html";
+  const head = isBook ? p.head + '\n<link rel="stylesheet" href="assets/book.css">' : p.head;
+  const scripts = '<script type="module" src="assets/site.js"></script>' + (isBook ? '\n<script type="module" src="assets/book.js"></script>' : "");
+  writeFileSync(join(out, outName), shell({ ...p, head, body, scripts }));
 }
 
 // The Ledger: the template is kept as HTML inside <template> and rendered by

@@ -1,0 +1,150 @@
+/* The Doctrine as a bound book. Pages use the folio's own variables, so
+   both grounds (Black vellum, Bright vellum) apply to the pages too. */
+
+.root{--leather:#4a1220;--leather-dk:#240810;--edge-a:#2c2828;--edge-b:#3b3535;--gutter:rgba(0,0,0,.55)}
+.root.g-vellum{--edge-a:#e9dfc8;--edge-b:#c9b88f;--gutter:rgba(80,52,24,.42)}
+
+.book-stage{position:relative;display:flex;flex-direction:column;align-items:center;margin:26px auto 0;max-width:1400px}
+.book-viewport{position:relative;touch-action:pan-y pinch-zoom;width:calc(var(--pw) * 2);height:var(--ph);margin:10px 0 0}
+.root[data-book="single"] .book-viewport{width:var(--pw);overflow:hidden;margin-top:4px}
+
+.book{position:absolute;top:0;left:0;width:calc(var(--pw) * 2);height:var(--ph);perspective:calc(var(--pw) * 4.4);perspective-origin:50% 45%;transition:transform .9s cubic-bezier(.645,.045,.355,1)}
+.root[data-book="single"] .book{transform:translateX(calc(var(--pw) * -1))}
+.book.is-closed-front{transform:translateX(calc(var(--pw) * -.5))}
+.book.is-closed-back{transform:translateX(calc(var(--pw) * .5))}
+
+/* Thickness of the pages under the open spread */
+.book-stack{position:absolute;top:4px;height:var(--ph);width:var(--pw);border-radius:2px;box-shadow:0 26px 60px rgba(0,0,0,.8)}
+.book-stack-r{left:var(--pw);background:repeating-linear-gradient(90deg,var(--edge-a) 0 1px,var(--edge-b) 1px 2px);transform:translateX(4px)}
+.book-stack-l{left:0;background:repeating-linear-gradient(90deg,var(--edge-b) 0 1px,var(--edge-a) 1px 2px);transform:translateX(-4px)}
+.book-stack[hidden]{display:none}
+
+.bk-leaf{position:absolute;top:0;left:var(--pw);width:var(--pw);height:var(--ph);transform-origin:0 50%;transform-style:preserve-3d;transition-property:transform;transition-duration:.9s;transition-timing-function:cubic-bezier(.645,.045,.355,1)}
+.bk-leaf.turned{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face-back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,0) 70%)}
+.face-back::after{background:linear-gradient(270deg,rgba(0,0,0,.42),rgba(0,0,0,0) 70%)}
+.bk-leaf.turning .face::after{animation:leaf-shade var(--turn-ms,.9s) ease-in-out}
+@keyframes leaf-shade{0%,100%{opacity:0}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bk-leaf,.book{transition:none!important}.bk-leaf.turning .face::after{animation:none}}
+
+/* A page */
+.page{position:absolute;inset:0;display:flex;flex-direction:column;padding:30px 40px 18px;background-color:var(--ground);color:var(--ink);font-size:16.5px;line-height:1.5;overflow:hidden}
+.root[data-book="single"] .page{padding:22px 24px 14px}
+.book-measure{position:absolute;left:-20000px;top:0;visibility:hidden;pointer-events:none}
+.book-measure .page{position:relative;width:var(--pw);height:var(--ph)}
+.g-vellum .page{background-image:radial-gradient(ellipse at 50% 45%,rgba(255,250,236,.55),rgba(128,100,59,.16) 100%)}
+.page-content::before{content:"";position:absolute;inset:12px;border:1px solid rgba(197,160,90,.5);outline:1px solid rgba(197,160,90,.22);outline-offset:4px;pointer-events:none}
+.root[data-book="single"] .page-content::before{inset:8px}
+/* the gutter: shadow on the inner edge of each page */
+.face-front .page{box-shadow:inset 26px 0 34px -22px var(--gutter)}
+.face-back .page{box-shadow:inset -26px 0 34px -22px var(--gutter)}
+.page-head,.page-foot{flex:none;height:24px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:15px;font-variant:small-caps;letter-spacing:.1em;color:var(--rub);text-align:center;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-head{margin-bottom:8px}
+.page-foot{margin-top:6px}
+.page-foot:not(:empty)::before{content:"· "}
+.page-foot:not(:empty)::after{content:" ·"}
+.page-body{position:relative;flex:1;min-height:0;overflow:hidden}
+.page-body.page-scroll{overflow:auto}
+.page-body > :first-child{margin-top:0!important}
+
+/* Folio type, set for the page */
+.page-body .hero{padding-top:6px}
+.page-body .mini{width:168px;height:196px;margin:0 auto 18px;padding-bottom:12px;border-width:4px}
+.page-body .mini svg[role="img"]{width:104px;height:130px}
+.page-body .title{font-size:52px;margin-top:8px}
+.page-body .cap{font-size:16.5px}
+.page-body .orn{margin-top:14px;max-width:300px}
+.page-body .quote{font-size:22px}
+.page-body nav.panel{padding:6px 0 0!important;border-top:none}
+.page-body .toc{grid-template-columns:1fr;margin-top:10px}
+.page-body .toc a{font-size:18.5px;padding:5px 0;min-height:36px;gap:12px}
+.page-body .toc-n{font-size:18px;width:38px}
+.toc-pg{margin-left:auto;padding-left:12px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:17px;color:var(--rub)}
+.page-body .sec{margin:4px 0 18px}
+.page-body .sec-num{font-size:19px;min-width:40px;padding:6px 9px 8px}
+.page-body .sec-title{font-size:31px;margin-top:12px}
+.page-body .sec-title::after{max-width:220px;height:6px;margin-top:10px}
+.page-body .sec-sub{font-size:18.5px}
+.page-body .sub{font-size:23px;margin:18px 0 0}
+.page-body .sub-ep{font-size:17px;margin:2px auto 10px}
+.page-body .prose{max-width:none}
+.page-body .prose p{margin:0 0 11px}
+.page-body .dropcap::first-letter{font-size:58px;padding:6px 13px 8px;margin:4px 12px 0 0}
+.page-body .panel{padding-top:12px}
+.page-body .g2,.page-body .g3{grid-template-columns:1fr;gap:12px}
+.page-body .g2 + .panel,.page-body .g2 + .prose{margin-top:16px!important}
+.page-body .obs-name{font-size:22px!important}
+.page-body .obs-deed{font-size:16px}
+.page-body .sacred{font-size:17.5px}
+.page-body .oath{font-size:19px;margin:0 0 14px}
+.page-body .attrib{font-size:16.5px;margin-top:12px!important}
+.page-body .swatch > div:first-child{height:44px!important}
+.page-body .swatch > div:last-child{padding:10px 14px!important}
+.page-body .embers-link{padding:22px 16px 24px}
+.page-body .embers-link .sec-title{font-size:26px!important}
+.page-body footer{margin-top:28px!important}
+
+/* Tables read as manuscript entries on a page */
+.page-body .tbox{border:none;overflow:visible}
+.page-body .t{min-width:0;display:block}
+.page-body .t thead{display:none}
+.page-body .t tbody{display:block}
+.page-body .t tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:9px 0 10px;border-bottom:1px solid var(--line)}
+.page-body .t tr:last-child{border-bottom:none}
+.page-body .t th,.page-body .t td{display:block;padding:0;border:none}
+.page-body .t tbody th{order:0;flex:1 1 auto;font-size:20px}
+.page-body .t td{order:2;flex:1 1 100%;font-size:16px;line-height:1.45;margin-top:2px}
+.page-body .t td:last-child:not(:nth-child(2)){order:1;flex:0 0 auto;margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-variant:small-caps;letter-spacing:.06em;font-size:16px;color:var(--rub)}
+.page-body .t td em{font-size:18px}
+
+/* Covers */
+.page-cover{padding:0;background:radial-gradient(ellipse at 50% 38%,#6a1d2e 0%,var(--leather) 46%,var(--leather-dk) 100%)!important;color:#E8DCC4;box-shadow:inset 0 0 70px rgba(0,0,0,.65)!important;border-radius:0 4px 4px 0}
+.page-cover-back{border-radius:4px 0 0 4px}
+.cover-tool{position:absolute;inset:22px;border:2px solid #C5A05A;outline:1px solid rgba(197,160,90,.55);outline-offset:7px;box-shadow:inset 0 0 0 9px transparent,inset 0 0 0 10px rgba(197,160,90,.45)}
+.cover-corner{position:absolute;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--leather-dk);border:1px solid #C5A05A}
+.cover-corner svg{width:28px;height:28px}
+.cover-tl{left:4px;top:4px}.cover-tr{right:4px;top:4px}.cover-bl{left:4px;bottom:4px}.cover-br{right:4px;bottom:4px}
+.cover-inner{position:absolute;inset:60px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cover-inner .mini{width:150px;height:176px;margin:0 0 22px;border-width:4px;padding-bottom:10px;flex:none}
+.cover-inner .mini svg[role="img"]{width:94px;height:118px}
+.cover-ed{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-variant:small-caps;letter-spacing:.1em;font-size:17px;color:#C5A05A;margin:0}
+.cover-title{font-family:'Pirata One',Georgia,serif;font-weight:400;font-size:58px;line-height:1.05;color:#C5A05A;margin:10px 0 0;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.cover-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:21px;color:#E8DCC4;margin:8px 0 0}
+.cover-sigil svg{width:64px;height:80px;margin-bottom:18px}
+.root[data-book="single"] .cover-title{font-size:48px}
+
+/* Endpapers */
+.page-endpaper{padding:0;background:#1F3A6E!important;box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
+.face-front .page-endpaper{box-shadow:inset 26px 0 34px -22px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.5)}
+.face-back .page-endpaper{box-shadow:inset -26px 0 34px -22px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.5)}
+.endpaper-ground{position:absolute;inset:0;width:100%;height:100%;opacity:.45}
+.bookplate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(76%,300px);padding:24px 22px 22px;text-align:center;background:#E8DCC4;color:#2B1D16;border:2px solid #C5A05A;outline:1px solid #E8DCC4;outline-offset:4px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.bookplate .cap{color:#701F32}
+.bp-name{font-family:'Pirata One',Georgia,serif;font-size:27px;line-height:1.1;color:#701F32;margin:8px 0 0}
+.bp-line{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:17px;line-height:1.35;margin:12px 0 0}
+.page-blank{background-color:var(--ground)}
+
+/* Controls */
+.book-controls{display:flex;align-items:center;justify-content:center;gap:14px 26px;flex-wrap:wrap;margin:26px 0 0;width:100%}
+.book-status{margin:0;min-width:230px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:#E8DCC4}
+.book-controls .btn{color:#C5A05A;border-color:#C5A05A;box-shadow:inset 0 0 0 2px #191919,inset 0 0 0 3px rgba(197,160,90,.55);background:#191919}
+.book-controls .btn:hover{background:#2a2424}
+.book-controls .btn:disabled{opacity:.4;cursor:default}
+.book-hint{margin:10px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:17px;color:rgba(232,220,196,.75);text-align:center}
+.book-hint .btn-quiet{color:#C5A05A;font-size:17px;padding:0 0 0 6px;min-height:0}
+.book .face-front{cursor:pointer}
+.book .face-back{cursor:pointer}
+.book .face a{cursor:pointer}
+
+/* One page at a time on small screens: tighter title and contents pages */
+.root[data-book="single"] .page-body .mini{width:128px;height:150px;margin-bottom:12px}
+.root[data-book="single"] .page-body .mini svg[role="img"]{width:80px;height:100px}
+.root[data-book="single"] .page-body .title{font-size:40px}
+.root[data-book="single"] .page-body .hero .quote{font-size:19px;margin-top:16px!important}
+.root[data-book="single"] .page-body .toc a{font-size:16.5px;min-height:30px;padding:3px 0}
+.root[data-book="single"] .page-body .toc-n{font-size:16px;width:32px}
+@media (max-width:860px){.book-status{order:-1;flex:1 1 100%;min-width:0;font-size:18px}.book-controls{gap:10px 14px;margin-top:18px}}
+
+@media print{.book-stage{display:none}main.folio[hidden]{display:block!important}}
