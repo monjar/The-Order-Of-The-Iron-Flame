@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Doctrine · The Order of the Iron Flame</title>
+<meta name="description" content="The Order of the Iron Flame: the Doctrine, the Book of Embers and the Flamekeeper's Ledger.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#100f0f}
+a{color:#C5A05A}a:hover{color:#E8DCC4}
+*{box-sizing:border-box}
+.root{--ground:#191919;--ink:#E8DCC4;--title:#C5A05A;--head:#C5A05A;--rub:#C5A05A;--line:rgba(197,160,90,.36);--ring:#C5A05A;--blue:#7FA3E6;--bluefill:#2B4F96;--paper:#232020;--off:#191919;color-scheme:dark;position:relative;min-height:100vh;background:#100f0f;padding:0 20px 88px;font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.55;color:var(--ink);overflow-x:hidden}
+.root.g-vellum{--ground:#E8DCC4;--ink:#2B1D16;--title:#2B1D16;--head:#701F32;--rub:#701F32;--line:rgba(128,100,59,.6);--ring:#2B1D16;--blue:#1F3A6E;--bluefill:#1F3A6E;--paper:#F2E9D6;--off:#EFE5CF;color-scheme:light}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.07}
+
+/* Nav on the desk */
+.nav{position:relative;max-width:1180px;margin:0 auto;padding:22px 0 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#C5A05A;font-family:'Pirata One',Georgia,serif;font-size:34px;line-height:1.1;min-height:52px}
+.brand:hover{color:#C5A05A}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px}
+.nl{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:21px;font-variant:small-caps;letter-spacing:.08em;text-decoration:none;color:#E8DCC4;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
+.nl:hover{color:#C5A05A}
+.nl-on{color:#C5A05A;border-bottom-color:#C5A05A}
+
+/* The folio */
+.folio{position:relative;display:block;max-width:1180px;margin:18px auto 0;background:var(--ground);border:2px solid #C5A05A;padding:116px 116px 108px;box-shadow:0 30px 70px rgba(0,0,0,.85)}
+.g-vellum .folio{box-shadow:inset 0 0 130px rgba(128,100,59,.38),0 30px 70px rgba(0,0,0,.85)}
+.band{position:absolute;display:block}
+.band-l{left:0;top:0;width:64px;height:100%}
+.band-r{right:0;top:0;width:64px;height:100%}
+.band-t{left:64px;top:0;height:64px;width:calc(100% - 128px)}
+.band-b{left:64px;bottom:0;height:64px;width:calc(100% - 128px)}
+.corner{position:absolute;width:64px;height:64px;background:#191919;border:2px solid #C5A05A;display:flex;align-items:center;justify-content:center}
+.frame{position:absolute;inset:64px;border:2px solid #C5A05A;outline:1px solid rgba(197,160,90,.5);outline-offset:6px;pointer-events:none}
+.wrap{position:relative}
+
+/* Opening */
+.hero{text-align:center}
+.mini{position:relative;width:260px;height:300px;margin:0 auto 26px;background:#1F3A6E;border:5px solid #C5A05A;outline:1px solid rgba(197,160,90,.6);outline-offset:5px;border-radius:130px 130px 0 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px}
+.mini-ground{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.title{font-family:'Pirata One',Georgia,serif;font-weight:400;font-size:72px;line-height:1.08;margin:14px 0 0;color:var(--title)}
+.init{display:inline-block;font-size:1.12em;background:var(--bluefill);color:#C5A05A;border:2px solid #C5A05A;outline:1px solid var(--ring);outline-offset:2px;padding:2px 14px 8px;margin-right:10px;line-height:1}
+.cap{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:20px;letter-spacing:.07em;font-variant:small-caps;color:var(--rub);margin:0;line-height:1.3}
+.date{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:30px;margin:20px 0 0}
+.daynav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.store{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;margin:14px 0 0;text-align:center}
+.passage{display:flow-root;margin:48px 0 0;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.p-text{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:31px;line-height:1.3;margin:0}
+.versal{float:left;font-family:'Pirata One',Georgia,serif;font-style:normal;font-size:90px;line-height:.92;color:#C5A05A;background:#701F32;border:2px solid #C5A05A;box-shadow:inset 0 0 0 3px #701F32,inset 0 0 0 4px rgba(197,160,90,.7);padding:8px 22px 10px;margin:4px 20px 2px 0}
+.attr{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:20px;font-variant:small-caps;letter-spacing:.08em;color:var(--rub);text-align:right;margin:10px 0 0}
+.filler{display:flex;align-items:center;gap:8px}
+.f-r,.f-b{flex:1;height:8px;border:1px solid var(--ring)}
+.f-r{background:#701F32}
+.f-b{background:var(--bluefill)}
+.f-d{width:12px;height:12px;border-radius:50%;background:#C5A05A;border:1px solid var(--ring);flex:none}
+
+/* Section openings */
+.sec{margin:88px 0 34px;text-align:center}
+.sec-num{display:inline-block;min-width:52px;font-family:'Pirata One',Georgia,serif;font-size:26px;line-height:1;color:#C5A05A;background:var(--bluefill);border:2px solid #C5A05A;outline:1px solid var(--ring);outline-offset:2px;padding:9px 12px 11px;margin:0}
+.sec-title{font-family:'Pirata One',Georgia,serif;font-weight:400;font-size:48px;line-height:1.1;color:var(--head);margin:18px 0 0}
+.sec-title::after{content:"";display:block;height:8px;max-width:380px;margin:14px auto 0;border:1px solid var(--ring);background:linear-gradient(90deg,#701F32 0,#701F32 30%,#C5A05A 30%,#C5A05A 35%,var(--bluefill) 35%,var(--bluefill) 65%,#C5A05A 65%,#C5A05A 70%,#701F32 70%,#701F32 100%)}
+.sec-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:24px;line-height:1.35;color:var(--ink);margin:12px auto 0;max-width:680px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;max-width:460px}
+.orn-line{flex:1;height:8px;background:#701F32;border:1px solid var(--ring)}
+.orn-line-r{background:var(--bluefill)}
+
+/* Text blocks and rows */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px 56px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:26px 56px}
+.panel{position:relative;border-top:3px double var(--ring);padding:22px 0 0}
+.obs{display:flex;flex-direction:column;gap:10px;padding:0 0 22px;border-bottom:1px solid var(--line)}
+.obs.is-excused{border-bottom-style:dashed}
+.obs-head{display:flex;gap:16px;align-items:flex-start}
+.obs-name{font-family:'Pirata One',Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;color:var(--head);margin:2px 0 4px}
+.obs-deed{margin:0;font-size:19px;line-height:1.45}
+.obs-status{margin:6px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:var(--rub)}
+.quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:30px;line-height:1.3;color:var(--ink);margin:0}
+.attrib{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-variant:small-caps;font-size:20px;letter-spacing:.08em;color:var(--rub);margin:18px 0 0}
+.sacred{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:22px;line-height:1.42;margin:0}
+.muted{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:20px;color:var(--ink);margin:0}
+.stat{font-family:'Pirata One',Georgia,serif;font-size:58px;color:var(--head);line-height:1}
+.unit{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;color:var(--ink)}
+.det{font-style:italic;color:var(--rub)}
+.dl{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dl:last-child{border-bottom:none}
+.dl-v{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:var(--rub);font-style:italic;font-weight:600}
+
+/* Bezant seals */
+.seal{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ring);background:var(--off);box-shadow:inset 0 0 0 4px var(--off),inset 0 0 0 5px rgba(197,160,90,.6);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.seal:hover{box-shadow:inset 0 0 0 4px var(--off),inset 0 0 0 6px #C5A05A}
+.seal[aria-pressed="true"]{background:#C5A05A;box-shadow:0 0 0 3px var(--ground),0 0 0 4px rgba(197,160,90,.75)}
+.seal-rest{border-style:dashed;cursor:default;font-family:'Cormorant Garamond',Georgia,serif}
+.flame-row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-start;justify-content:center}
+.flame-cell{display:inline-flex;width:34px !important;height:34px !important;border-radius:50%;border:2px solid var(--ring);background:var(--off);align-items:center;justify-content:center}
+.flame-cell svg{display:none}
+.flame-cell svg.ember{display:block;width:15px;height:19px}
+.flame-cell:has(.ember){background:#C5A05A}
+.ember{animation:ember 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes ember{0%,100%{opacity:1;transform:scale(1)}45%{opacity:.84;transform:scale(.97,1.04)}70%{opacity:.95;transform:scale(1.02,.98)}}
+@media (prefers-reduced-motion:reduce){.ember{animation:none}}
+
+/* Fields and buttons */
+.field{width:100%;background:var(--paper);border:1px solid #80643B;color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:19px;padding:10px 12px;border-radius:0;min-height:44px}
+.field::placeholder{color:var(--ink);opacity:.62;font-style:italic}
+textarea.field{resize:vertical;min-height:84px;line-height:1.5}
+.fld{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}
+.form-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.btn{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:700;font-variant:small-caps;letter-spacing:.06em;background:transparent;color:var(--head);border:1px solid var(--ring);box-shadow:inset 0 0 0 2px var(--ground),inset 0 0 0 3px rgba(197,160,90,.55);padding:8px 20px;min-height:44px;cursor:pointer;border-radius:0}
+.btn:hover{background:rgba(197,160,90,.14)}
+.btn-solid{background:#701F32;color:#E8DCC4;border-color:#C5A05A;box-shadow:inset 0 0 0 2px #701F32,inset 0 0 0 3px #C5A05A}
+.btn-solid:hover{background:#86263c}
+.btn-quiet{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;font-style:italic;background:none;border:none;color:var(--rub);text-decoration:underline;text-underline-offset:3px;padding:10px 0;min-height:44px;cursor:pointer;align-self:flex-start}
+.btn-quiet:hover{color:var(--ink)}
+.chip{font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:700;font-variant:small-caps;letter-spacing:.04em;border:1px solid #80643B;color:var(--ink);background:var(--paper);padding:8px 12px;min-height:44px;cursor:pointer;border-radius:0}
+.chip:hover{border-color:#C5A05A}
+button:focus-visible,a:focus-visible,.field:focus{outline:2px solid var(--blue);outline-offset:2px}
+.meter{height:14px;background:var(--off);border:1px solid var(--ring);position:relative;overflow:hidden}
+.meter-fill{position:absolute;left:0;top:0;bottom:0;background:#701F32;border-right:3px solid #C5A05A;transition:width .4s}
+.meter-over{background:#C5A05A;border-right-color:#701F32}
+.err{color:#E8DCC4;background:#701F32;border:1px solid #C5A05A;padding:8px 12px;margin:12px 0 0;font-size:18px}
+.row-item{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row-date{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-variant:small-caps;font-size:19px;color:var(--rub);width:76px}
+.row-main{flex:1 1 200px;min-width:0}
+.row-amt{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:21px;color:var(--ink);min-width:72px;text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){.root{padding:0 10px 64px}.band-l,.band-r,.corner{display:none}.band-t,.band-b{left:0;width:100%}.folio{padding:96px 20px 92px}.frame{inset:64px 0}.title{font-size:44px}.sec-title{font-size:36px}.p-text{font-size:25px}.versal{font-size:64px}.stat{font-size:46px}.brand{font-size:26px}.quote{font-size:25px}}
+.prose{max-width:760px;margin:0 auto}
+.prose p{margin:0 0 18px}
+.prose.panel{border-top:none;padding-top:0}
+.dropcap::first-letter{font-family:'Pirata One',Georgia,serif;float:left;font-size:84px;line-height:.92;color:#C5A05A;background:#701F32;border:2px solid #C5A05A;padding:8px 20px 10px;margin:6px 18px 2px 0}
+.tbox{overflow-x:auto;border:1px solid var(--ring)}
+.t{width:100%;min-width:560px;border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--line)}
+.t thead th{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:700;font-variant:small-caps;letter-spacing:.06em;color:#E8DCC4;background:#701F32;border-bottom:2px solid #C5A05A}
+.t tbody th{font-family:'Pirata One',Georgia,serif;font-weight:400;font-size:23px;line-height:1.2;color:var(--head)}
+.t td{font-size:19px;line-height:1.5;color:var(--ink)}
+.t td em{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:22px;color:var(--blue)}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:none}
+.sub{font-family:'Pirata One',Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;color:var(--head);text-align:center;margin:64px 0 0}
+.sub-ep{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:23px;text-align:center;margin:6px auto 26px;max-width:640px}
+.toc{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px}
+.toc a{display:flex;align-items:baseline;gap:16px;padding:10px 0;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:23px}
+.toc a:hover{color:var(--head)}
+.toc-n{font-family:'Pirata One',Georgia,serif;font-size:22px;color:var(--rub);width:44px;flex:none}
+.oath{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:26px;line-height:1.5;white-space:pre-line;margin:0 0 28px;color:var(--ink)}
+.oath::first-letter{font-family:'Pirata One',Georgia,serif;font-style:normal;color:var(--head);font-size:1.5em}
+.swatch{border:1px solid #C5A05A}
+.embers-link{display:block;text-align:center;text-decoration:none;padding:48px 32px 52px;color:var(--ink);border:3px double #C5A05A}
+.embers-link:hover{background:rgba(197,160,90,.08);color:var(--ink)}
+.chapter{position:relative;padding:28px 0 4px;text-align:center;border-top:1px solid var(--line)}
+.ch-num{font-family:'Pirata One',Georgia,serif;font-size:34px;line-height:1;color:#C5A05A;background:#701F32;border:2px solid #C5A05A;box-shadow:inset 0 0 0 3px #701F32,inset 0 0 0 4px rgba(197,160,90,.7);display:inline-block;min-width:74px;padding:12px 12px 14px;margin:0 0 14px}
+.chapter:nth-child(even) .ch-num{background:var(--bluefill);box-shadow:inset 0 0 0 3px var(--bluefill),inset 0 0 0 4px rgba(197,160,90,.7)}
+.ch-state{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:19px;color:var(--rub);margin:10px 0 0}
+section[id]{scroll-margin-top:24px}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="root" id="top">
+<svg class="grain" aria-hidden="true"><filter id="grain-f"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grain-f)"></rect></svg>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<pattern id="mv-v" width="64" height="128" patternUnits="userSpaceOnUse">
+<path d="M32 0 C52 22 52 42 32 64 C12 86 12 106 32 128" fill="none" stroke="#C5A05A" stroke-width="2.2"></path>
+<path d="M47 32 C54 24 62 28 60 37 C55 40 49 38 47 32 Z" fill="#5B86D6"></path>
+<path d="M17 96 C10 88 2 92 4 101 C9 104 15 102 17 96 Z" fill="#5FA892"></path>
+<path d="M35 58 C28 51 21 55 23 63 C28 66 33 64 35 58 Z" fill="#E8DCC4"></path>
+<path d="M30 8 C37 2 44 6 42 14 C37 17 32 14 30 8 Z" fill="#C5A05A"></path>
+<path d="M50 50 c7 -2 10 5 5 8 c-4 2 -7 -2 -3 -5" fill="none" stroke="#C5A05A" stroke-width="1"></path>
+<path d="M14 114 c-7 -2 -10 5 -5 8 c4 2 7 -2 3 -5" fill="none" stroke="#C5A05A" stroke-width="1"></path>
+<circle cx="13" cy="22" r="3.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="52" cy="86" r="3.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="12" cy="50" r="2.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="53" cy="114" r="2.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="52" cy="8" r="2.6" fill="#E8DCC4"></circle><circle cx="56.5" cy="12.5" r="2.6" fill="#E8DCC4"></circle><circle cx="52" cy="17" r="2.6" fill="#E8DCC4"></circle><circle cx="47.5" cy="12.5" r="2.6" fill="#E8DCC4"></circle><circle cx="52" cy="12.5" r="2" fill="#C5A05A"></circle>
+<circle cx="12" cy="70" r="2.6" fill="#5B86D6"></circle><circle cx="16.5" cy="74.5" r="2.6" fill="#5B86D6"></circle><circle cx="12" cy="79" r="2.6" fill="#5B86D6"></circle><circle cx="7.5" cy="74.5" r="2.6" fill="#5B86D6"></circle><circle cx="12" cy="74.5" r="2" fill="#C5A05A"></circle>
+</pattern>
+<pattern id="mv-h" width="64" height="128" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">
+<path d="M32 0 C52 22 52 42 32 64 C12 86 12 106 32 128" fill="none" stroke="#C5A05A" stroke-width="2.2"></path>
+<path d="M47 32 C54 24 62 28 60 37 C55 40 49 38 47 32 Z" fill="#5FA892"></path>
+<path d="M17 96 C10 88 2 92 4 101 C9 104 15 102 17 96 Z" fill="#5B86D6"></path>
+<path d="M35 58 C28 51 21 55 23 63 C28 66 33 64 35 58 Z" fill="#C5A05A"></path>
+<path d="M30 8 C37 2 44 6 42 14 C37 17 32 14 30 8 Z" fill="#E8DCC4"></path>
+<path d="M50 50 c7 -2 10 5 5 8 c-4 2 -7 -2 -3 -5" fill="none" stroke="#C5A05A" stroke-width="1"></path>
+<path d="M14 114 c-7 -2 -10 5 -5 8 c4 2 7 -2 3 -5" fill="none" stroke="#C5A05A" stroke-width="1"></path>
+<circle cx="13" cy="22" r="3.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="52" cy="86" r="3.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="12" cy="50" r="2.6" fill="#E8DCC4"></circle>
+<circle cx="53" cy="114" r="2.6" fill="#E8DCC4"></circle>
+</pattern>
+<pattern id="diaper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 L24 12 L12 24 L0 12 Z" fill="none" stroke="#C5A05A" stroke-width="1"></path><circle cx="12" cy="12" r="1.6" fill="#C5A05A"></circle></pattern>
+</defs></svg>
+
+<header class="nav">
+<a class="brand" href="./"><svg viewBox="0 0 64 80" width="34" height="42" aria-hidden="true"><path d="M32 3 C35 11 42 15 45 24 C47 19 46 14 44 10 C52 18 56 30 53 42 C51 49 48 53 44 57 L20 57 C16 53 13 49 11 42 C8 30 12 18 20 10 C18 14 17 19 19 24 C22 15 29 11 32 3 Z" fill="#701F32" stroke="#C5A05A" stroke-width="2" stroke-linejoin="round"></path><path d="M32 7 L35.6 15 L35.6 57 L28.4 57 L28.4 15 Z" fill="#E8DCC4" stroke="#191919" stroke-width="1"></path><rect x="16" y="56.5" width="32" height="4.5" fill="#C5A05A"></rect><rect x="29.4" y="61" width="5.2" height="11" fill="#80643B"></rect><circle cx="32" cy="75.5" r="3.8" fill="#C5A05A"></circle></svg><span>The Order of the Iron Flame</span></a>
+<nav class="links" aria-label="Main">
+<a class="nl" href="./">The Flamekeeper's Ledger</a>
+<a class="nl nl-on" href="doctrine.html" aria-current="page">The Doctrine</a>
+<a class="nl" href="embers.html">The Book of Embers</a>
+</nav>
+</header>
+<main class="folio">
+<svg class="band band-l" aria-hidden="true"><rect width="100%" height="100%" fill="#701F32"></rect><rect width="100%" height="100%" fill="url(#mv-v)"></rect></svg>
+<svg class="band band-r" aria-hidden="true"><rect width="100%" height="100%" fill="#701F32"></rect><rect width="100%" height="100%" fill="url(#mv-v)"></rect></svg>
+<svg class="band band-t" aria-hidden="true"><rect width="100%" height="100%" fill="#701F32"></rect><rect width="100%" height="100%" fill="url(#mv-h)"></rect></svg>
+<svg class="band band-b" aria-hidden="true"><rect width="100%" height="100%" fill="#701F32"></rect><rect width="100%" height="100%" fill="url(#mv-h)"></rect></svg>
+<div class="corner" style="left: 0; top: 0" aria-hidden="true"><svg viewBox="0 0 44 44" width="38" height="38"><circle cx="22" cy="11" r="8" fill="#C5A05A"></circle><circle cx="33" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="33" r="8" fill="#C5A05A"></circle><circle cx="11" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="22" r="5" fill="#2B4F96"></circle></svg></div>
+<div class="corner" style="right: 0; top: 0" aria-hidden="true"><svg viewBox="0 0 44 44" width="38" height="38"><circle cx="22" cy="11" r="8" fill="#C5A05A"></circle><circle cx="33" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="33" r="8" fill="#C5A05A"></circle><circle cx="11" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="22" r="5" fill="#2B4F96"></circle></svg></div>
+<div class="corner" style="left: 0; bottom: 0" aria-hidden="true"><svg viewBox="0 0 44 44" width="38" height="38"><circle cx="22" cy="11" r="8" fill="#C5A05A"></circle><circle cx="33" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="33" r="8" fill="#C5A05A"></circle><circle cx="11" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="22" r="5" fill="#2B4F96"></circle></svg></div>
+<div class="corner" style="right: 0; bottom: 0" aria-hidden="true"><svg viewBox="0 0 44 44" width="38" height="38"><circle cx="22" cy="11" r="8" fill="#C5A05A"></circle><circle cx="33" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="33" r="8" fill="#C5A05A"></circle><circle cx="11" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="22" r="5" fill="#2B4F96"></circle></svg></div>
+<div class="frame" aria-hidden="true"></div>
+<div class="wrap">
+
+<section class="hero">
+<div class="mini">
+<svg class="mini-ground" aria-hidden="true"><rect width="100%" height="100%" fill="url(#diaper)"></rect></svg>
+<svg viewBox="0 0 64 80" width="160" height="200" style="position: relative" role="img" aria-label="The Sigil: a flame surrounding an iron sword"><path class="ember" d="M32 3 C35 11 42 15 45 24 C47 19 46 14 44 10 C52 18 56 30 53 42 C51 49 48 53 44 57 L20 57 C16 53 13 49 11 42 C8 30 12 18 20 10 C18 14 17 19 19 24 C22 15 29 11 32 3 Z" fill="#701F32" stroke="#C5A05A" stroke-width="1.6" stroke-linejoin="round"></path><path d="M32 18 C35 26 41 31 41 41 C41 48 37 53 32 55 C27 53 23 48 23 41 C23 31 29 26 32 18 Z" fill="#C5A05A"></path><path d="M32 7 L35.6 15 L35.6 57 L28.4 57 L28.4 15 Z" fill="#E8DCC4" stroke="#191919" stroke-width=".8"></path><line x1="32" y1="16" x2="32" y2="55" stroke="#80643B" stroke-width=".8"></line><rect x="16" y="56.5" width="32" height="4.5" fill="#C5A05A" stroke="#191919" stroke-width=".6"></rect><rect x="29.4" y="61" width="5.2" height="11" fill="#E8DCC4" stroke="#191919" stroke-width=".6"></rect><circle cx="32" cy="75.5" r="3.8" fill="#C5A05A" stroke="#191919" stroke-width=".6"></circle></svg>
+</div>
+<p class="cap">❦ Founding Doctrine · Second Edition ❦</p>
+<h1 class="title"><span class="init">T</span>he Doctrine</h1>
+<div class="orn" aria-hidden="true"><span class="orn-line"></span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2 L15 12 L12 22 L9 12 Z" fill="#C5A05A"></path><path d="M2 12 L12 9.5 L22 12 L12 14.5 Z" fill="#80643B"></path></svg><span class="orn-line orn-line-r"></span></div>
+<p class="quote" style="margin-top: 28px; white-space: pre-line">Discipline is the instrument.
+Knowledge is the guide.
+Compassion is the cause.
+Hope is the flame.</p>
+</section>
+
+<nav class="panel" aria-label="Contents" style="margin-top: 64px; padding: 32px 36px">
+<p class="cap" style="text-align: center">Contents</p>
+<ol class="toc">
+<li><a href="#founding"><span class="toc-n">I</span>The Founding Doctrine</a></li>
+<li><a href="#pillars"><span class="toc-n">II</span>The Four Pillars</a></li>
+<li><a href="#observances"><span class="toc-n">III</span>The Twenty-Two Observances</a></li>
+<li><a href="#rituals"><span class="toc-n">IV</span>The Sacred Rituals</a></li>
+<li><a href="embers.html"><span class="toc-n">V</span>The Book of Embers</a></li>
+<li><a href="#tarnishes"><span class="toc-n">VI</span>Tarnishes and Fractures</a></li>
+<li><a href="#laws"><span class="toc-n">VII</span>The Six Higher Laws</a></li>
+<li><a href="#symbols"><span class="toc-n">VIII</span>Sacred Symbols and Colours</a></li>
+<li><a href="#language"><span class="toc-n">IX</span>The Language of the Order</a></li>
+<li><a href="#oath"><span class="toc-n">X</span>The Oath of the Iron Flame</a></li>
+<li><a href="#endeavour"><span class="toc-n">XI</span>The Great Endeavour</a></li>
+</ol>
+</nav>
+
+<section id="founding">
+<div class="sec">
+<p class="sec-num">I</p>
+<h2 class="sec-title">The Founding Doctrine</h2>
+</div>
+<div class="prose panel leaf">
+<p class="dropcap">The Order is founded upon the union of iron and flame. Iron represents discipline, resilience and strength. Flame represents hope, compassion, curiosity and purpose.</p>
+<p class="quote" style="font-size: 26px; text-align: center; margin: 36px 0">Iron without flame becomes cold and rigid. Flame without iron becomes uncontrolled and destructive.</p>
+<p>The Order believes in itself and in the Founder's Way: the philosophy and example left by the Iron Flame. Its faith rests not upon divine authority, but upon the principles of the Order and their practice through deeds.</p>
+<p>Its purpose is to strengthen oneself without hardening one's heart; to endure without surrendering hope; and to leave the world better than one found it.</p>
+</div>
+</section>
+
+<section id="pillars">
+<div class="sec">
+<p class="sec-num">II</p>
+<h2 class="sec-title">The Four Pillars</h2>
+</div>
+<div class="tbox">
+<table class="t">
+<thead><tr><th scope="col" style="width: 26%">Pillar</th><th scope="col" style="width: 30%">Principle</th><th scope="col" style="width: 44%">Virtues</th></tr></thead>
+<tbody>
+<tr><th scope="row">I · Benevolence</th><td><em>Be Good and Do Good</em></td><td>Compassion, kindness and integrity</td></tr>
+<tr><th scope="row">II · Fortitude</th><td><em>Resist and Persevere</em></td><td>Discipline, resilience and restraint</td></tr>
+<tr><th scope="row">III · Contemplation</th><td><em>Be Mindful and Reflect</em></td><td>Awareness, gratitude and wonder</td></tr>
+<tr><th scope="row">IV · Ascension</th><td><em>Learn and Grow</em></td><td>Knowledge, creation and mastery</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="observances">
+<div class="sec">
+<p class="sec-num">III</p>
+<h2 class="sec-title">The Twenty-Two Observances</h2>
+</div>
+
+<h3 class="sub">First Pillar · Benevolence</h3>
+<p class="sub-ep">Goodness performed solely for recognition is an incomplete form of goodness.</p>
+<div class="tbox">
+<table class="t">
+<thead><tr><th scope="col" style="width: 24%">Observance</th><th scope="col" style="width: 58%">Deed</th><th scope="col" style="width: 18%">Frequency</th></tr></thead>
+<tbody>
+<tr><th scope="row">The Gentle Heart</th><td>Never intentionally break another's heart. If harm is unintentionally caused, apologise verbally and in writing, respecting the other person's boundaries.</td><td>Always</td></tr>
+<tr><th scope="row">The Unseen Good</th><td>Perform a good deed without seeking recognition.</td><td>Weekly</td></tr>
+<tr><th scope="row">The Remembrance</th><td>Reach out to someone you care about.</td><td>Weekly</td></tr>
+<tr><th scope="row">The Mercy</th><td>Never humiliate another, even when victorious.</td><td>Always</td></tr>
+<tr><th scope="row">The Stewardship</th><td>Leave a place better than you found it.</td><td>Always</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="sub">Second Pillar · Fortitude</h3>
+<p class="sub-ep">Discomfort shall not be mistaken for danger, nor suffering mistaken for virtue.</p>
+<div class="tbox">
+<table class="t">
+<thead><tr><th scope="col" style="width: 24%">Observance</th><th scope="col" style="width: 58%">Deed</th><th scope="col" style="width: 18%">Frequency</th></tr></thead>
+<tbody>
+<tr><th scope="row">The Abstinence</th><td>Fast from 9 pm until 1 pm on weekdays, subject to health, medication and adequate nourishment, including training needs.</td><td>Weekdays</td></tr>
+<tr><th scope="row">The Detachment</th><td>Spend no more than £30 per month on non-essential material possessions. Food and essentials are excluded.</td><td>Monthly</td></tr>
+<tr><th scope="row">The Temperance</th><td>Resist excess in food and drink; consume no more than 14 units of alcohol per week.</td><td>Always</td></tr>
+<tr><th scope="row">The Trial</th><td>Undertake something uncomfortable but worthwhile.</td><td>Weekly</td></tr>
+<tr><th scope="row">The Sovereignty</th><td>Abstain from recreational social media during the first and last hour of the day.</td><td>Daily</td></tr>
+<tr><th scope="row">The Unfinished</th><td>Complete a meaningful task that has been deliberately avoided.</td><td>Weekly</td></tr>
+<tr><th scope="row">The Patience</th><td>Wait seven days before making a non-essential purchase.</td><td>Always</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="sub">Third Pillar · Contemplation</h3>
+<p class="sub-ep">Existence shall not be taken for granted merely because it is familiar.</p>
+<div class="tbox">
+<table class="t">
+<thead><tr><th scope="col" style="width: 24%">Observance</th><th scope="col" style="width: 58%">Deed</th><th scope="col" style="width: 18%">Frequency</th></tr></thead>
+<tbody>
+<tr><th scope="row">The Contemplation</th><td>Spend fifteen minutes meditating upon existence, creation and the nature of the world.</td><td>Daily</td></tr>
+<tr><th scope="row">The Chronicle</th><td>Write an account of the week's deeds, experiences, thoughts and shortcomings.</td><td>Weekly</td></tr>
+<tr><th scope="row">The Communion</th><td>Spend at least one hour in nature without digital distractions.</td><td>Weekly</td></tr>
+<tr><th scope="row">The Gratitude</th><td>Identify three things worthy of appreciation.</td><td>Daily</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="sub">Fourth Pillar · Ascension</h3>
+<p class="sub-ep">One must endeavour to leave this world with greater understanding than one entered it.</p>
+<div class="tbox">
+<table class="t">
+<thead><tr><th scope="col" style="width: 24%">Observance</th><th scope="col" style="width: 58%">Deed</th><th scope="col" style="width: 18%">Frequency</th></tr></thead>
+<tbody>
+<tr><th scope="row">The Pursuit</th><td>Undertake an activity directed towards learning a skill or acquiring knowledge.</td><td>Daily</td></tr>
+<tr><th scope="row">The Forging</th><td>Undertake deliberate physical training. Races, matches and recreational activities do not count.</td><td>Four times weekly</td></tr>
+<tr><th scope="row">The Scholarship</th><td>Read at least ten pages of a book.</td><td>Daily</td></tr>
+<tr><th scope="row">The Creation</th><td>Create something rather than merely consume.</td><td>Weekly</td></tr>
+<tr><th scope="row">The Mastery</th><td>Select and pursue a meaningful long-term skill.</td><td>Quarterly</td></tr>
+<tr><th scope="row">The Transmission</th><td>Teach another person something you know.</td><td>Monthly</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="rituals">
+<div class="sec">
+<p class="sec-num">IV</p>
+<h2 class="sec-title">The Sacred Rituals</h2>
+</div>
+<div class="g3">
+<div class="panel"><p class="cap">Morning</p><h3 class="obs-name" style="font-size: 30px">❖ The Kindling</h3><p class="sacred">Light a candle, recite the Four Pillars and establish an intention for the day.</p></div>
+<div class="panel"><p class="cap">Evening</p><h3 class="obs-name" style="font-size: 30px">❖ The Vigil</h3><p class="sacred">Reflect upon the day before extinguishing the flame. Acknowledge one good thing, one lesson and one reason to retain hope.</p></div>
+<div class="panel"><p class="cap">Weekly</p><h3 class="obs-name" style="font-size: 30px">❖ The Reforging</h3><p class="sacred">Set aside thirty minutes for renewal. Write the Chronicle, examine the previous week and renew one's commitment to the Four Pillars. This is a ceremony of reflection, not a process of atonement or punishment.</p></div>
+<div class="panel"><p class="cap">Monthly</p><h3 class="obs-name" style="font-size: 30px">❖ The Feast of the Flame</h3><p class="sacred">Celebrate existence, friendship, food, art and achievement. A day dedicated to appreciating life rather than improving it.</p></div>
+<div class="panel"><p class="cap">Annually</p><h3 class="obs-name" style="font-size: 30px">❖ The Pilgrimage</h3><p class="sacred">Undertake a meaningful journey, expedition or personal challenge. Return with a story, a lesson or a changed perspective.</p></div>
+</div>
+</section>
+
+<section style="margin-top: 96px">
+<a class="panel embers-link" href="embers.html">
+<span class="sec-num">V</span>
+<span class="sec-title" style="display: block; font-size: 30px">The Book of Embers</span>
+<span class="sec-sub" style="display: block">The sole sacred text of the Order: the life of the Iron Flame. Continue to the Book ›</span>
+</a>
+</section>
+
+<section id="tarnishes">
+<div class="sec">
+<p class="sec-num">VI</p>
+<h2 class="sec-title">Tarnishes and Fractures</h2>
+</div>
+<div class="g2">
+<div class="panel"><p class="cap">Tarnish</p><p class="sacred" style="margin-top: 10px">A failure to fulfil an Observance or maintain a chosen discipline.</p></div>
+<div class="panel"><p class="cap">Fracture</p><p class="sacred" style="margin-top: 10px">A deliberate violation of the fundamental moral principles of the Order.</p></div>
+</div>
+<div class="prose panel leaf" style="margin-top: 40px">
+<p>Neither requires formal atonement, punishment or a prescribed process of Reforging. Shortcomings are acknowledged through reflection and, where appropriate, making amends. There shall be no punitive fasting, exercise or deprivation.</p>
+<p class="quote" style="font-size: 26px; text-align: center; margin-top: 32px">The worth of iron is not determined by the absence of tarnish, nor the worth of a flame by how brightly it burns on a single night.</p>
+</div>
+</section>
+
+<section id="laws">
+<div class="sec">
+<p class="sec-num">VII</p>
+<h2 class="sec-title">The Six Higher Laws</h2>
+<p class="sec-sub">These laws supersede every Observance.</p>
+</div>
+<div class="tbox">
+<table class="t">
+<thead><tr><th scope="col" style="width: 30%">Law</th><th scope="col" style="width: 70%">Doctrine</th></tr></thead>
+<tbody>
+<tr><th scope="row">The Law of Preservation</th><td>No Observance shall take precedence over one's health.</td></tr>
+<tr><th scope="row">The Law of Rest</th><td>Rest is maintenance of the self, not abandonment of duty.</td></tr>
+<tr><th scope="row">The Law of Humanity</th><td>The needs of another may take precedence over a ritual.</td></tr>
+<tr><th scope="row">The Law of Joy</th><td>Pleasure, love, art and recreation are worthy parts of existence.</td></tr>
+<tr><th scope="row">The Law of Return</th><td>No number of Tarnishes shall prevent one's return to the Order.</td></tr>
+<tr><th scope="row">The Law of Reason</th><td>No doctrine is beyond examination, including the doctrines of the Order itself.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="symbols">
+<div class="sec">
+<p class="sec-num">VIII</p>
+<h2 class="sec-title">Sacred Symbols and Colours</h2>
+</div>
+<div class="tbox">
+<table class="t">
+<thead><tr><th scope="col" style="width: 30%">Symbol</th><th scope="col" style="width: 70%">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">The Sigil</th><td>A flame surrounding an iron sword; the union of hope and resolve.</td></tr>
+<tr><th scope="row">The Iron Band</th><td>A ring representing commitment to the Order.</td></tr>
+<tr><th scope="row">The Eternal Flame</th><td>A candle representing enduring hope.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="g3" style="margin-top: 24px">
+<div class="swatch"><div style="height: 120px; background: #191919; border-bottom: 1px solid rgba(197,160,90,.34)"></div><div style="padding: 18px 20px"><p class="cap">#191919</p><h3 class="obs-name">Iron Black</h3><p class="obs-deed">Resolve and resilience</p></div></div>
+<div class="swatch"><div style="height: 120px; background: #701F32"></div><div style="padding: 18px 20px"><p class="cap">#701F32</p><h3 class="obs-name">Ember Crimson</h3><p class="obs-deed">Compassion and conviction</p></div></div>
+<div class="swatch"><div style="height: 120px; background: #C5A05A"></div><div style="padding: 18px 20px"><p class="cap">#C5A05A</p><h3 class="obs-name">Flame Gold</h3><p class="obs-deed">Hope and illumination</p></div></div>
+</div>
+</section>
+
+<section id="language">
+<div class="sec">
+<p class="sec-num">IX</p>
+<h2 class="sec-title">The Language of the Order</h2>
+</div>
+<div class="tbox">
+<table class="t">
+<thead><tr><th scope="col" style="width: 32%">Term</th><th scope="col" style="width: 68%">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Flamekeeper</th><td>A member of the Order</td></tr>
+<tr><th scope="row">The First Flamekeeper</th><td>The Founder, known as the Iron Flame</td></tr>
+<tr><th scope="row">The Founder's Way</th><td>The philosophy and example of the Iron Flame</td></tr>
+<tr><th scope="row">Observances</th><td>Prescribed deeds and disciplines</td></tr>
+<tr><th scope="row">Vows</th><td>Moral commitments</td></tr>
+<tr><th scope="row">Tarnishes</th><td>Shortcomings in discipline</td></tr>
+<tr><th scope="row">Fractures</th><td>Deliberate moral violations</td></tr>
+<tr><th scope="row">Trials</th><td>Worthwhile personal challenges</td></tr>
+<tr><th scope="row">Forging</th><td>The cultivation of oneself</td></tr>
+<tr><th scope="row">Reforging</th><td>The weekly ritual of renewal</td></tr>
+<tr><th scope="row">The Sanctuary</th><td>A place of reflection</td></tr>
+<tr><th scope="row">The Great Endeavour</th><td>The overarching purpose of the Order</td></tr>
+<tr><th scope="row">Kindling</th><td>The ritual of beginning or renewing commitment</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="oath">
+<div class="sec">
+<p class="sec-num">X</p>
+<h2 class="sec-title">The Oath of the Iron Flame</h2>
+</div>
+<div class="panel" style="max-width: 760px; margin: 0 auto; padding: 56px 40px; text-align: center">
+<p class="oath">I shall be iron in my resolve,
+And flame in my heart.</p>
+<p class="oath">I shall do good, even when none shall witness it.
+I shall endure, even when the path grows dark.
+I shall contemplate the wonder of existence,
+And pursue knowledge until my final breath.</p>
+<p class="oath">I shall not mistake wealth for worth,
+Nor cruelty for strength,
+Nor exhaustion for discipline.</p>
+<p class="oath">When I falter, I shall return.
+When I break, I shall reforge.
+When darkness descends, I shall tend the flame.</p>
+<p class="oath" style="margin-bottom: 0">For as long as I draw breath,
+The forge is not cold.</p>
+</div>
+</section>
+
+<section id="endeavour">
+<div class="sec">
+<p class="sec-num">XI</p>
+<h2 class="sec-title">The Great Endeavour</h2>
+</div>
+<div class="prose panel leaf" style="text-align: center">
+<p class="quote" style="font-size: 28px">The purpose of life is not merely to withstand existence, but to become a force for good within it.</p>
+<p style="margin-top: 28px">The Order seeks to reduce suffering, preserve knowledge, defend wonder, cultivate human potential and protect hope in oneself and others.</p>
+<p class="sacred" style="margin-top: 28px; font-weight: 600; color: var(--rub)">Discipline is the instrument. Knowledge is the guide. Compassion is the cause. Hope is the flame.</p>
+</div>
+</section>
+
+<footer style="text-align: center; margin-top: 96px">
+<div class="orn" aria-hidden="true"><span class="orn-line"></span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2 L15 12 L12 22 L9 12 Z" fill="#C5A05A"></path><path d="M2 12 L12 9.5 L22 12 L12 14.5 Z" fill="#80643B"></path></svg><span class="orn-line orn-line-r"></span></div>
+<p class="attrib" style="margin-top: 22px">❦ The forge is not cold ❦</p>
+</footer>
+
+</div>
+</main>
+
+</div>
+<script>try{if(localStorage.getItem("iron-flame-ground")==="Bright vellum")document.querySelectorAll(".root").forEach(function(r){r.classList.add("g-vellum")})}catch(e){}</script>
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

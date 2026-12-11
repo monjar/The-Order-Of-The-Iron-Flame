@@ -1,0 +1,5 @@
+.ground-toggle{position:fixed;right:16px;bottom:16px;z-index:50;min-height:44px;padding:6px 16px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:18px;font-variant:small-caps;letter-spacing:.08em;color:#C5A05A;background:#191919;border:2px solid #C5A05A;outline:1px solid rgba(197,160,90,.5);outline-offset:3px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.ground-toggle:hover{color:#E8DCC4}
+.ground-toggle:focus-visible{outline:2px solid #E8DCC4;outline-offset:3px}
+@media print{.ground-toggle{display:none}}
+@media (max-width:760px){.ground-toggle{right:10px;bottom:10px;min-height:40px;padding:4px 12px;font-size:15px}}

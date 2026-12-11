@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Flamekeeper's Ledger · The Order of the Iron Flame</title>
+<meta name="description" content="The Order of the Iron Flame: the Doctrine, the Book of Embers and the Flamekeeper's Ledger.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#100f0f}
+a{color:#C5A05A}a:hover{color:#E8DCC4}
+*{box-sizing:border-box}
+.root{--ground:#191919;--ink:#E8DCC4;--title:#C5A05A;--head:#C5A05A;--rub:#C5A05A;--line:rgba(197,160,90,.36);--ring:#C5A05A;--blue:#7FA3E6;--bluefill:#2B4F96;--paper:#232020;--off:#191919;color-scheme:dark;position:relative;min-height:100vh;background:#100f0f;padding:0 20px 88px;font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.55;color:var(--ink);overflow-x:hidden}
+.root.g-vellum{--ground:#E8DCC4;--ink:#2B1D16;--title:#2B1D16;--head:#701F32;--rub:#701F32;--line:rgba(128,100,59,.6);--ring:#2B1D16;--blue:#1F3A6E;--bluefill:#1F3A6E;--paper:#F2E9D6;--off:#EFE5CF;color-scheme:light}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.07}
+
+/* Nav on the desk */
+.nav{position:relative;max-width:1180px;margin:0 auto;padding:22px 0 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#C5A05A;font-family:'Pirata One',Georgia,serif;font-size:34px;line-height:1.1;min-height:52px}
+.brand:hover{color:#C5A05A}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px}
+.nl{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:21px;font-variant:small-caps;letter-spacing:.08em;text-decoration:none;color:#E8DCC4;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
+.nl:hover{color:#C5A05A}
+.nl-on{color:#C5A05A;border-bottom-color:#C5A05A}
+
+/* The folio */
+.folio{position:relative;display:block;max-width:1180px;margin:18px auto 0;background:var(--ground);border:2px solid #C5A05A;padding:116px 116px 108px;box-shadow:0 30px 70px rgba(0,0,0,.85)}
+.g-vellum .folio{box-shadow:inset 0 0 130px rgba(128,100,59,.38),0 30px 70px rgba(0,0,0,.85)}
+.band{position:absolute;display:block}
+.band-l{left:0;top:0;width:64px;height:100%}
+.band-r{right:0;top:0;width:64px;height:100%}
+.band-t{left:64px;top:0;height:64px;width:calc(100% - 128px)}
+.band-b{left:64px;bottom:0;height:64px;width:calc(100% - 128px)}
+.corner{position:absolute;width:64px;height:64px;background:#191919;border:2px solid #C5A05A;display:flex;align-items:center;justify-content:center}
+.frame{position:absolute;inset:64px;border:2px solid #C5A05A;outline:1px solid rgba(197,160,90,.5);outline-offset:6px;pointer-events:none}
+.wrap{position:relative}
+
+/* Opening */
+.hero{text-align:center}
+.mini{position:relative;width:260px;height:300px;margin:0 auto 26px;background:#1F3A6E;border:5px solid #C5A05A;outline:1px solid rgba(197,160,90,.6);outline-offset:5px;border-radius:130px 130px 0 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px}
+.mini-ground{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.title{font-family:'Pirata One',Georgia,serif;font-weight:400;font-size:72px;line-height:1.08;margin:14px 0 0;color:var(--title)}
+.init{display:inline-block;font-size:1.12em;background:var(--bluefill);color:#C5A05A;border:2px solid #C5A05A;outline:1px solid var(--ring);outline-offset:2px;padding:2px 14px 8px;margin-right:10px;line-height:1}
+.cap{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:20px;letter-spacing:.07em;font-variant:small-caps;color:var(--rub);margin:0;line-height:1.3}
+.date{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:30px;margin:20px 0 0}
+.daynav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.store{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;margin:14px 0 0;text-align:center}
+.passage{display:flow-root;margin:48px 0 0;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.p-text{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:31px;line-height:1.3;margin:0}
+.versal{float:left;font-family:'Pirata One',Georgia,serif;font-style:normal;font-size:90px;line-height:.92;color:#C5A05A;background:#701F32;border:2px solid #C5A05A;box-shadow:inset 0 0 0 3px #701F32,inset 0 0 0 4px rgba(197,160,90,.7);padding:8px 22px 10px;margin:4px 20px 2px 0}
+.attr{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:20px;font-variant:small-caps;letter-spacing:.08em;color:var(--rub);text-align:right;margin:10px 0 0}
+.filler{display:flex;align-items:center;gap:8px}
+.f-r,.f-b{flex:1;height:8px;border:1px solid var(--ring)}
+.f-r{background:#701F32}
+.f-b{background:var(--bluefill)}
+.f-d{width:12px;height:12px;border-radius:50%;background:#C5A05A;border:1px solid var(--ring);flex:none}
+
+/* Section openings */
+.sec{margin:88px 0 34px;text-align:center}
+.sec-num{display:inline-block;min-width:52px;font-family:'Pirata One',Georgia,serif;font-size:26px;line-height:1;color:#C5A05A;background:var(--bluefill);border:2px solid #C5A05A;outline:1px solid var(--ring);outline-offset:2px;padding:9px 12px 11px;margin:0}
+.sec-title{font-family:'Pirata One',Georgia,serif;font-weight:400;font-size:48px;line-height:1.1;color:var(--head);margin:18px 0 0}
+.sec-title::after{content:"";display:block;height:8px;max-width:380px;margin:14px auto 0;border:1px solid var(--ring);background:linear-gradient(90deg,#701F32 0,#701F32 30%,#C5A05A 30%,#C5A05A 35%,var(--bluefill) 35%,var(--bluefill) 65%,#C5A05A 65%,#C5A05A 70%,#701F32 70%,#701F32 100%)}
+.sec-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:24px;line-height:1.35;color:var(--ink);margin:12px auto 0;max-width:680px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;max-width:460px}
+.orn-line{flex:1;height:8px;background:#701F32;border:1px solid var(--ring)}
+.orn-line-r{background:var(--bluefill)}
+
+/* Text blocks and rows */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px 56px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:26px 56px}
+.panel{position:relative;border-top:3px double var(--ring);padding:22px 0 0}
+.obs{display:flex;flex-direction:column;gap:10px;padding:0 0 22px;border-bottom:1px solid var(--line)}
+.obs.is-excused{border-bottom-style:dashed}
+.obs-head{display:flex;gap:16px;align-items:flex-start}
+.obs-name{font-family:'Pirata One',Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;color:var(--head);margin:2px 0 4px}
+.obs-deed{margin:0;font-size:19px;line-height:1.45}
+.obs-status{margin:6px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:var(--rub)}
+.quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:30px;line-height:1.3;color:var(--ink);margin:0}
+.attrib{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-variant:small-caps;font-size:20px;letter-spacing:.08em;color:var(--rub);margin:18px 0 0}
+.sacred{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:22px;line-height:1.42;margin:0}
+.muted{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:20px;color:var(--ink);margin:0}
+.stat{font-family:'Pirata One',Georgia,serif;font-size:58px;color:var(--head);line-height:1}
+.unit{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;color:var(--ink)}
+.det{font-style:italic;color:var(--rub)}
+.dl{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dl:last-child{border-bottom:none}
+.dl-v{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:var(--rub);font-style:italic;font-weight:600}
+
+/* Bezant seals */
+.seal{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ring);background:var(--off);box-shadow:inset 0 0 0 4px var(--off),inset 0 0 0 5px rgba(197,160,90,.6);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.seal:hover{box-shadow:inset 0 0 0 4px var(--off),inset 0 0 0 6px #C5A05A}
+.seal[aria-pressed="true"]{background:#C5A05A;box-shadow:0 0 0 3px var(--ground),0 0 0 4px rgba(197,160,90,.75)}
+.seal-rest{border-style:dashed;cursor:default;font-family:'Cormorant Garamond',Georgia,serif}
+.flame-row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-start;justify-content:center}
+.flame-cell{display:inline-flex;width:34px !important;height:34px !important;border-radius:50%;border:2px solid var(--ring);background:var(--off);align-items:center;justify-content:center}
+.flame-cell svg{display:none}
+.flame-cell svg.ember{display:block;width:15px;height:19px}
+.flame-cell:has(.ember){background:#C5A05A}
+.ember{animation:ember 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes ember{0%,100%{opacity:1;transform:scale(1)}45%{opacity:.84;transform:scale(.97,1.04)}70%{opacity:.95;transform:scale(1.02,.98)}}
+@media (prefers-reduced-motion:reduce){.ember{animation:none}}
+
+/* Fields and buttons */
+.field{width:100%;background:var(--paper);border:1px solid #80643B;color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:19px;padding:10px 12px;border-radius:0;min-height:44px}
+.field::placeholder{color:var(--ink);opacity:.62;font-style:italic}
+textarea.field{resize:vertical;min-height:84px;line-height:1.5}
+.fld{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}
+.form-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.btn{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:700;font-variant:small-caps;letter-spacing:.06em;background:transparent;color:var(--head);border:1px solid var(--ring);box-shadow:inset 0 0 0 2px var(--ground),inset 0 0 0 3px rgba(197,160,90,.55);padding:8px 20px;min-height:44px;cursor:pointer;border-radius:0}
+.btn:hover{background:rgba(197,160,90,.14)}
+.btn-solid{background:#701F32;color:#E8DCC4;border-color:#C5A05A;box-shadow:inset 0 0 0 2px #701F32,inset 0 0 0 3px #C5A05A}
+.btn-solid:hover{background:#86263c}
+.btn-quiet{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;font-style:italic;background:none;border:none;color:var(--rub);text-decoration:underline;text-underline-offset:3px;padding:10px 0;min-height:44px;cursor:pointer;align-self:flex-start}
+.btn-quiet:hover{color:var(--ink)}
+.chip{font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:700;font-variant:small-caps;letter-spacing:.04em;border:1px solid #80643B;color:var(--ink);background:var(--paper);padding:8px 12px;min-height:44px;cursor:pointer;border-radius:0}
+.chip:hover{border-color:#C5A05A}
+button:focus-visible,a:focus-visible,.field:focus{outline:2px solid var(--blue);outline-offset:2px}
+.meter{height:14px;background:var(--off);border:1px solid var(--ring);position:relative;overflow:hidden}
+.meter-fill{position:absolute;left:0;top:0;bottom:0;background:#701F32;border-right:3px solid #C5A05A;transition:width .4s}
+.meter-over{background:#C5A05A;border-right-color:#701F32}
+.err{color:#E8DCC4;background:#701F32;border:1px solid #C5A05A;padding:8px 12px;margin:12px 0 0;font-size:18px}
+.row-item{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row-date{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-variant:small-caps;font-size:19px;color:var(--rub);width:76px}
+.row-main{flex:1 1 200px;min-width:0}
+.row-amt{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:21px;color:var(--ink);min-width:72px;text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){.root{padding:0 10px 64px}.band-l,.band-r,.corner{display:none}.band-t,.band-b{left:0;width:100%}.folio{padding:96px 20px 92px}.frame{inset:64px 0}.title{font-size:44px}.sec-title{font-size:36px}.p-text{font-size:25px}.versal{font-size:64px}.stat{font-size:46px}.brand{font-size:26px}.quote{font-size:25px}}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<template id="ledger-template">
+<div class="root {{groundCls}}" id="top">
+<svg class="grain" aria-hidden="true"><filter id="grain-f"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grain-f)"></rect></svg>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<pattern id="mv-v" width="64" height="128" patternUnits="userSpaceOnUse">
+<path d="M32 0 C52 22 52 42 32 64 C12 86 12 106 32 128" fill="none" stroke="#C5A05A" stroke-width="2.2"></path>
+<path d="M47 32 C54 24 62 28 60 37 C55 40 49 38 47 32 Z" fill="#5B86D6"></path>
+<path d="M17 96 C10 88 2 92 4 101 C9 104 15 102 17 96 Z" fill="#5FA892"></path>
+<path d="M35 58 C28 51 21 55 23 63 C28 66 33 64 35 58 Z" fill="#E8DCC4"></path>
+<path d="M30 8 C37 2 44 6 42 14 C37 17 32 14 30 8 Z" fill="#C5A05A"></path>
+<path d="M50 50 c7 -2 10 5 5 8 c-4 2 -7 -2 -3 -5" fill="none" stroke="#C5A05A" stroke-width="1"></path>
+<path d="M14 114 c-7 -2 -10 5 -5 8 c4 2 7 -2 3 -5" fill="none" stroke="#C5A05A" stroke-width="1"></path>
+<circle cx="13" cy="22" r="3.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="52" cy="86" r="3.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="12" cy="50" r="2.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="53" cy="114" r="2.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="52" cy="8" r="2.6" fill="#E8DCC4"></circle><circle cx="56.5" cy="12.5" r="2.6" fill="#E8DCC4"></circle><circle cx="52" cy="17" r="2.6" fill="#E8DCC4"></circle><circle cx="47.5" cy="12.5" r="2.6" fill="#E8DCC4"></circle><circle cx="52" cy="12.5" r="2" fill="#C5A05A"></circle>
+<circle cx="12" cy="70" r="2.6" fill="#5B86D6"></circle><circle cx="16.5" cy="74.5" r="2.6" fill="#5B86D6"></circle><circle cx="12" cy="79" r="2.6" fill="#5B86D6"></circle><circle cx="7.5" cy="74.5" r="2.6" fill="#5B86D6"></circle><circle cx="12" cy="74.5" r="2" fill="#C5A05A"></circle>
+</pattern>
+<pattern id="mv-h" width="64" height="128" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">
+<path d="M32 0 C52 22 52 42 32 64 C12 86 12 106 32 128" fill="none" stroke="#C5A05A" stroke-width="2.2"></path>
+<path d="M47 32 C54 24 62 28 60 37 C55 40 49 38 47 32 Z" fill="#5FA892"></path>
+<path d="M17 96 C10 88 2 92 4 101 C9 104 15 102 17 96 Z" fill="#5B86D6"></path>
+<path d="M35 58 C28 51 21 55 23 63 C28 66 33 64 35 58 Z" fill="#C5A05A"></path>
+<path d="M30 8 C37 2 44 6 42 14 C37 17 32 14 30 8 Z" fill="#E8DCC4"></path>
+<path d="M50 50 c7 -2 10 5 5 8 c-4 2 -7 -2 -3 -5" fill="none" stroke="#C5A05A" stroke-width="1"></path>
+<path d="M14 114 c-7 -2 -10 5 -5 8 c4 2 7 -2 3 -5" fill="none" stroke="#C5A05A" stroke-width="1"></path>
+<circle cx="13" cy="22" r="3.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="52" cy="86" r="3.6" fill="#C5A05A" stroke="#191919" stroke-width=".8"></circle>
+<circle cx="12" cy="50" r="2.6" fill="#E8DCC4"></circle>
+<circle cx="53" cy="114" r="2.6" fill="#E8DCC4"></circle>
+</pattern>
+<pattern id="diaper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 L24 12 L12 24 L0 12 Z" fill="none" stroke="#C5A05A" stroke-width="1"></path><circle cx="12" cy="12" r="1.6" fill="#C5A05A"></circle></pattern>
+</defs></svg>
+
+<header class="nav">
+<a class="brand" href="./"><svg viewBox="0 0 64 80" width="34" height="42" aria-hidden="true"><path d="M32 3 C35 11 42 15 45 24 C47 19 46 14 44 10 C52 18 56 30 53 42 C51 49 48 53 44 57 L20 57 C16 53 13 49 11 42 C8 30 12 18 20 10 C18 14 17 19 19 24 C22 15 29 11 32 3 Z" fill="#701F32" stroke="#C5A05A" stroke-width="2" stroke-linejoin="round"></path><path d="M32 7 L35.6 15 L35.6 57 L28.4 57 L28.4 15 Z" fill="#E8DCC4" stroke="#191919" stroke-width="1"></path><rect x="16" y="56.5" width="32" height="4.5" fill="#C5A05A"></rect><rect x="29.4" y="61" width="5.2" height="11" fill="#80643B"></rect><circle cx="32" cy="75.5" r="3.8" fill="#C5A05A"></circle></svg><span>The Order of the Iron Flame</span></a>
+<nav class="links" aria-label="Main">
+<a class="nl nl-on" href="./" aria-current="page">The Flamekeeper's Ledger</a>
+<a class="nl" href="doctrine.html">The Doctrine</a>
+<a class="nl" href="embers.html">The Book of Embers</a>
+</nav>
+</header>
+
+<main class="folio">
+<svg class="band band-l" aria-hidden="true"><rect width="100%" height="100%" fill="#701F32"></rect><rect width="100%" height="100%" fill="url(#mv-v)"></rect></svg>
+<svg class="band band-r" aria-hidden="true"><rect width="100%" height="100%" fill="#701F32"></rect><rect width="100%" height="100%" fill="url(#mv-v)"></rect></svg>
+<svg class="band band-t" aria-hidden="true"><rect width="100%" height="100%" fill="#701F32"></rect><rect width="100%" height="100%" fill="url(#mv-h)"></rect></svg>
+<svg class="band band-b" aria-hidden="true"><rect width="100%" height="100%" fill="#701F32"></rect><rect width="100%" height="100%" fill="url(#mv-h)"></rect></svg>
+<div class="corner" style="left: 0; top: 0" aria-hidden="true"><svg viewBox="0 0 44 44" width="38" height="38"><circle cx="22" cy="11" r="8" fill="#C5A05A"></circle><circle cx="33" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="33" r="8" fill="#C5A05A"></circle><circle cx="11" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="22" r="5" fill="#2B4F96"></circle></svg></div>
+<div class="corner" style="right: 0; top: 0" aria-hidden="true"><svg viewBox="0 0 44 44" width="38" height="38"><circle cx="22" cy="11" r="8" fill="#C5A05A"></circle><circle cx="33" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="33" r="8" fill="#C5A05A"></circle><circle cx="11" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="22" r="5" fill="#2B4F96"></circle></svg></div>
+<div class="corner" style="left: 0; bottom: 0" aria-hidden="true"><svg viewBox="0 0 44 44" width="38" height="38"><circle cx="22" cy="11" r="8" fill="#C5A05A"></circle><circle cx="33" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="33" r="8" fill="#C5A05A"></circle><circle cx="11" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="22" r="5" fill="#2B4F96"></circle></svg></div>
+<div class="corner" style="right: 0; bottom: 0" aria-hidden="true"><svg viewBox="0 0 44 44" width="38" height="38"><circle cx="22" cy="11" r="8" fill="#C5A05A"></circle><circle cx="33" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="33" r="8" fill="#C5A05A"></circle><circle cx="11" cy="22" r="8" fill="#C5A05A"></circle><circle cx="22" cy="22" r="5" fill="#2B4F96"></circle></svg></div>
+<div class="frame" aria-hidden="true"></div>
+<div class="wrap">
+
+<section class="hero">
+<div class="mini">
+<svg class="mini-ground" aria-hidden="true"><rect width="100%" height="100%" fill="url(#diaper)"></rect></svg>
+<svg viewBox="0 0 64 80" width="160" height="200" style="position: relative" role="img" aria-label="The Sigil: a flame surrounding an iron sword"><path class="ember" d="M32 3 C35 11 42 15 45 24 C47 19 46 14 44 10 C52 18 56 30 53 42 C51 49 48 53 44 57 L20 57 C16 53 13 49 11 42 C8 30 12 18 20 10 C18 14 17 19 19 24 C22 15 29 11 32 3 Z" fill="#701F32" stroke="#C5A05A" stroke-width="1.6" stroke-linejoin="round"></path><path d="M32 18 C35 26 41 31 41 41 C41 48 37 53 32 55 C27 53 23 48 23 41 C23 31 29 26 32 18 Z" fill="#C5A05A"></path><path d="M32 7 L35.6 15 L35.6 57 L28.4 57 L28.4 15 Z" fill="#E8DCC4" stroke="#191919" stroke-width=".8"></path><line x1="32" y1="16" x2="32" y2="55" stroke="#80643B" stroke-width=".8"></line><rect x="16" y="56.5" width="32" height="4.5" fill="#C5A05A" stroke="#191919" stroke-width=".6"></rect><rect x="29.4" y="61" width="5.2" height="11" fill="#E8DCC4" stroke="#191919" stroke-width=".6"></rect><circle cx="32" cy="75.5" r="3.8" fill="#C5A05A" stroke="#191919" stroke-width=".6"></circle></svg>
+</div>
+<p class="cap">{{annoLine}}</p>
+<h1 class="title"><span class="init">T</span>he Flamekeeper's Ledger</h1>
+<p class="sec-sub">A record of deeds, not a measure of one's worth.</p>
+<div class="orn" aria-hidden="true"><span class="orn-line"></span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2 L15 12 L12 22 L9 12 Z" fill="#C5A05A"></path><path d="M2 12 L12 9.5 L22 12 L12 14.5 Z" fill="#80643B"></path></svg><span class="orn-line orn-line-r"></span></div>
+<p class="date">{{dateLong}}</p>
+<div class="daynav">
+<button class="btn" type="button" onClick="{{prevDay}}" aria-label="Previous day">‹ Previous day</button>
+<sc-if value="{{notToday}}" hint-placeholder-val="{{false}}"><button class="btn btn-solid" type="button" onClick="{{goToday}}">Return to today</button></sc-if>
+<button class="btn" type="button" onClick="{{nextDay}}" aria-label="Next day">Next day ›</button>
+</div>
+<p class="store" role="status">{{storageMsg}}</p>
+</section>
+
+<section aria-label="Daily overview">
+<blockquote class="passage">
+<p class="p-text"><span class="versal">{{passageFirst}}</span>{{passageRest}}</p>
+<p class="attr">{{passage.source}}</p>
+</blockquote>
+<div class="g2" style="margin-top: 40px">
+<div class="panel">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<p class="cap">Daily completion</p>
+<p class="stat" style="margin: 10px 0 0">{{pct}}%</p>
+</div>
+<p class="muted" style="text-align: right">{{doneN}} of {{totalN}} deeds kept</p>
+</div>
+<div class="meter" style="margin-top: 16px" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" aria-label="Daily completion"><div class="meter-fill" style="width: {{pct}}%"></div></div>
+<div style="margin-top: 20px">
+<div class="dl"><span>Morning Kindling</span><span class="dl-v">{{kindleStatus}}</span></div>
+<div class="dl"><span>Evening Vigil</span><span class="dl-v">{{vigilStatus}}</span></div>
+</div>
+</div>
+<div class="panel">
+<p class="cap">Today's required Observances</p>
+<div style="margin-top: 6px">
+<sc-for list="{{requiredToday}}" as="r" hint-placeholder-count="5">
+<div class="dl"><span>{{r.name}}</span><span class="dl-v">{{r.mark}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<div class="sec">
+<p class="sec-num">I</p>
+<h2 class="sec-title">The Sacred Rituals of the Day</h2>
+<p class="sec-sub">Kindle the flame at morning. Keep the Vigil before extinguishing it.</p>
+</div>
+
+<section class="g2">
+<div class="panel" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 20px; align-items: center">
+<sc-if value="{{candleLit}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 40 80" width="34" height="68" aria-hidden="true"><g class="ember"><path d="M20 4 C23 12 27 16 27 23 C27 28 24 31 20 31 C16 31 13 28 13 23 C13 16 17 12 20 4 Z" fill="#701F32" stroke="#C5A05A" stroke-width="1.2"></path><path d="M20 15 C21.6 19 23.5 21 23.5 24.5 C23.5 27 22 28.6 20 28.6 C18 28.6 16.5 27 16.5 24.5 C16.5 21 18.4 19 20 15 Z" fill="#C5A05A"></path></g><line x1="20" y1="31" x2="20" y2="36" stroke="#80643B" stroke-width="1.4"></line><rect x="11" y="36" width="18" height="38" fill="#F6EEDC" stroke="#80643B" stroke-width="1"></rect><rect x="6" y="74" width="28" height="4" fill="#80643B"></rect></svg></sc-if>
+<sc-if value="{{candleUnlit}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 40 80" width="34" height="68" aria-hidden="true"><line x1="20" y1="31" x2="20" y2="36" stroke="#80643B" stroke-width="1.4"></line><rect x="11" y="36" width="18" height="38" fill="#F6EEDC" stroke="#80643B" stroke-width="1"></rect><rect x="6" y="74" width="28" height="4" fill="#80643B"></rect></svg></sc-if>
+<div>
+<p class="cap">Morning ritual</p>
+<h3 class="obs-name" style="font-size: 32px">❖ The Kindling</h3>
+</div>
+</div>
+<p class="sacred">Light a candle, recite the Four Pillars and establish an intention for the day.</p>
+<ol style="margin: 0; padding-left: 22px; font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.6">
+<li>Benevolence — Be Good and Do Good</li>
+<li>Fortitude — Resist and Persevere</li>
+<li>Contemplation — Be Mindful and Reflect</li>
+<li>Ascension — Learn and Grow</li>
+</ol>
+<div class="fld">
+<label class="cap" for="kindle-intention">Intention for the day</label>
+<input id="kindle-intention" class="field" type="text" value="{{intention}}" onChange="{{onIntention}}" placeholder="Today I shall…">
+</div>
+<button class="btn {{kindleBtnCls}}" type="button" aria-pressed="{{kindlePressed}}" onClick="{{toggleKindling}}" style="align-self: flex-start">{{kindleBtn}}</button>
+</div>
+
+<div class="panel" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 20px; align-items: center">
+<svg viewBox="0 0 40 80" width="34" height="68" aria-hidden="true"><path d="M20 30 C16 24 24 20 20 13 C17 8 22 5 21 2" fill="none" stroke="#80643B" stroke-width="1.4" stroke-linecap="round" opacity="{{smokeOpacity}}"></path><line x1="20" y1="31" x2="20" y2="36" stroke="#80643B" stroke-width="1.4"></line><rect x="11" y="36" width="18" height="38" fill="#F6EEDC" stroke="#80643B" stroke-width="1"></rect><rect x="6" y="74" width="28" height="4" fill="#80643B"></rect></svg>
+<div>
+<p class="cap">Evening ritual</p>
+<h3 class="obs-name" style="font-size: 32px">❖ The Vigil</h3>
+</div>
+</div>
+<p class="sacred">Reflect upon the day before extinguishing the flame. Acknowledge one good thing, one lesson and one reason to retain hope.</p>
+<div class="fld"><label class="cap" for="vigil-good">One good thing</label><input id="vigil-good" class="field" type="text" value="{{vigilGood}}" onChange="{{onVigilGood}}"></div>
+<div class="fld"><label class="cap" for="vigil-lesson">One lesson</label><input id="vigil-lesson" class="field" type="text" value="{{vigilLesson}}" onChange="{{onVigilLesson}}"></div>
+<div class="fld"><label class="cap" for="vigil-hope">One reason to retain hope</label><input id="vigil-hope" class="field" type="text" value="{{vigilHope}}" onChange="{{onVigilHope}}"></div>
+<button class="btn {{vigilBtnCls}}" type="button" aria-pressed="{{vigilPressed}}" onClick="{{toggleVigil}}" style="align-self: flex-start">{{vigilBtn}}</button>
+</div>
+</section>
+
+<div class="sec">
+<p class="sec-num">II</p>
+<h2 class="sec-title">The Daily Observances</h2>
+<p class="sec-sub">Seal each deed as it is done. An Observance excused by the Higher Laws is not a Tarnish.</p>
+</div>
+
+<section class="g3" aria-label="Daily Observances">
+<sc-for list="{{daily}}" as="o" hint-placeholder-count="6">
+<article class="obs {{o.cls}}">
+<div class="obs-head">
+<sc-if value="{{o.required}}" hint-placeholder-val="{{true}}">
+<button class="seal" type="button" aria-pressed="{{o.pressed}}" aria-label="{{o.sealLabel}}" onClick="{{o.toggle}}"><sc-if value="{{o.done}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path d="M12 1.5 C14.5 7.5 20 10 20 18 C20 24 16.5 28 12 28.5 C7.5 28 4 24 4 18 C4 13.5 6 11 7.5 9 C7.5 12 8.8 14 10.6 14.2 C9.6 9.6 10.4 5.4 12 1.5 Z" fill="#701F32"></path></svg></sc-if></button>
+</sc-if>
+<sc-if value="{{o.notRequired}}" hint-placeholder-val="{{false}}"><span class="seal seal-rest" aria-hidden="true">—</span></sc-if>
+<div style="flex: 1; min-width: 0">
+<p class="cap">{{o.pillar}}</p>
+<h3 class="obs-name">{{o.name}}</h3>
+<p class="obs-deed">{{o.deed}}</p>
+<p class="obs-status">{{o.status}}</p>
+</div>
+</div>
+<sc-if value="{{o.showNote}}" hint-placeholder-val="{{false}}">
+<div class="fld"><label class="cap" for="{{o.noteId}}">Note</label><textarea id="{{o.noteId}}" class="field" rows="2" value="{{o.note}}" onChange="{{o.onNote}}" placeholder="Optional"></textarea></div>
+</sc-if>
+<sc-if value="{{o.required}}" hint-placeholder-val="{{true}}"><button class="btn-quiet" type="button" onClick="{{o.toggleExcused}}">{{o.excuseLabel}}</button></sc-if>
+</article>
+</sc-for>
+</section>
+
+<div class="sec">
+<p class="sec-num">III</p>
+<h2 class="sec-title">The Weekly Observances</h2>
+<p class="sec-sub">Week commencing {{weekLabel}}</p>
+</div>
+
+<section class="panel" style="text-align: center; padding: 36px 28px">
+<div class="flame-row" role="img" aria-label="{{weekFlamesLabel}}">
+<sc-for list="{{weekFlames}}" as="f" hint-placeholder-count="12">
+<span class="flame-cell" title="{{f.label}}">
+<sc-if value="{{f.lit}}" hint-placeholder-val="{{false}}"><svg class="ember" viewBox="0 0 24 30" width="26" height="33" aria-hidden="true"><path d="M12 1.5 C14.5 7.5 20 10 20 18 C20 24 16.5 28 12 28.5 C7.5 28 4 24 4 18 C4 13.5 6 11 7.5 9 C7.5 12 8.8 14 10.6 14.2 C9.6 9.6 10.4 5.4 12 1.5 Z" fill="#701F32" stroke="#C5A05A" stroke-width="1.2"></path><path d="M12 13 C13.6 16.5 16 18 16 21.5 C16 24.5 14.2 26.2 12 26.5 C9.8 26.2 8 24.5 8 21.5 C8 18.8 10.4 16.6 12 13 Z" fill="#C5A05A"></path></svg></sc-if>
+<sc-if value="{{f.unlit}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 24 30" width="26" height="33" aria-hidden="true"><path d="M12 1.5 C14.5 7.5 20 10 20 18 C20 24 16.5 28 12 28.5 C7.5 28 4 24 4 18 C4 13.5 6 11 7.5 9 C7.5 12 8.8 14 10.6 14.2 C9.6 9.6 10.4 5.4 12 1.5 Z" fill="none" stroke="#80643B" stroke-width="1.2"></path></svg></sc-if>
+</span>
+</sc-for>
+</div>
+<p class="stat" style="font-size: 30px; margin: 22px 0 0">{{weekDone}} / 12</p>
+<p class="muted" style="margin-top: 6px">flames kindled this week</p>
+</section>
+
+<section class="g3" style="margin-top: 24px" aria-label="Weekly Observances">
+<sc-for list="{{weekly}}" as="o" hint-placeholder-count="7">
+<article class="obs {{o.cls}}">
+<div class="obs-head">
+<button class="seal" type="button" aria-pressed="{{o.pressed}}" aria-label="{{o.sealLabel}}" onClick="{{o.toggle}}"><sc-if value="{{o.done}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path d="M12 1.5 C14.5 7.5 20 10 20 18 C20 24 16.5 28 12 28.5 C7.5 28 4 24 4 18 C4 13.5 6 11 7.5 9 C7.5 12 8.8 14 10.6 14.2 C9.6 9.6 10.4 5.4 12 1.5 Z" fill="#701F32"></path></svg></sc-if></button>
+<div style="flex: 1; min-width: 0">
+<p class="cap">{{o.pillar}}</p>
+<h3 class="obs-name">{{o.name}}</h3>
+<p class="obs-deed">{{o.deed}}</p>
+</div>
+</div>
+<sc-if value="{{o.done}}" hint-placeholder-val="{{false}}">
+<div class="fld"><label class="cap" for="{{o.noteId}}">Note</label><textarea id="{{o.noteId}}" class="field" rows="2" value="{{o.note}}" onChange="{{o.onNote}}" placeholder="Optional"></textarea></div>
+</sc-if>
+</article>
+</sc-for>
+</section>
+
+<section class="g2" style="margin-top: 24px">
+<div class="panel" style="display: flex; flex-direction: column; gap: 16px">
+<p class="cap">Fourth Pillar · Ascension · Four times weekly</p>
+<h3 class="obs-name" style="font-size: 32px; margin: 0">The Forging</h3>
+<p class="obs-deed">Undertake deliberate physical training. Races, matches and recreational activities do not count.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{forging}}" as="s" hint-placeholder-count="4">
+<button class="btn {{s.cls}}" type="button" aria-pressed="{{s.pressed}}" onClick="{{s.toggle}}">{{s.label}}</button>
+</sc-for>
+</div>
+<p class="obs-status">{{forgingStatus}}</p>
+</div>
+<div class="panel {{reforgeCls}}" style="display: flex; flex-direction: column; gap: 16px">
+<p class="cap">Sacred Ritual · Weekly</p>
+<h3 class="obs-name" style="font-size: 32px; margin: 0">❖ The Reforging</h3>
+<p class="sacred">Set aside thirty minutes for renewal. Write the Chronicle, examine the previous week and renew one's commitment to the Four Pillars. This is a ceremony of reflection, not a process of atonement or punishment.</p>
+<button class="btn {{reforgeBtnCls}}" type="button" aria-pressed="{{reforgePressed}}" onClick="{{toggleReforging}}" style="align-self: flex-start">{{reforgeBtn}}</button>
+</div>
+</section>
+
+<section class="panel" style="margin-top: 24px">
+<p class="cap">The Chronicle and Reflection</p>
+<h3 class="obs-name" style="font-size: 32px">An account of the week</h3>
+<div class="fld" style="margin-top: 12px"><label class="cap" for="chronicle-text">The week's deeds, experiences, thoughts and shortcomings</label><textarea id="chronicle-text" class="field" rows="6" value="{{chronicleText}}" onChange="{{onChronicle}}"></textarea></div>
+<div class="g3" style="margin-top: 18px">
+<div class="fld"><label class="cap" for="refl-deeds">Deeds worthy of remembrance</label><textarea id="refl-deeds" class="field" rows="3" value="{{reflDeeds}}" onChange="{{onReflDeeds}}"></textarea></div>
+<div class="fld"><label class="cap" for="refl-lessons">Lessons and shortcomings</label><textarea id="refl-lessons" class="field" rows="3" value="{{reflLessons}}" onChange="{{onReflLessons}}"></textarea></div>
+<div class="fld"><label class="cap" for="refl-hope">A reason to retain hope</label><textarea id="refl-hope" class="field" rows="3" value="{{reflHope}}" onChange="{{onReflHope}}"></textarea></div>
+</div>
+</section>
+
+<div class="sec">
+<p class="sec-num">IV</p>
+<h2 class="sec-title">The Monthly Observances</h2>
+<p class="sec-sub">{{monthLabel}}</p>
+</div>
+
+<section class="panel" style="text-align: center; padding: 30px 28px">
+<div class="flame-row" role="img" aria-label="{{monthFlamesLabel}}">
+<sc-for list="{{monthFlames}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 150px">
+<span class="flame-cell" style="width: 36px; height: 46px">
+<sc-if value="{{f.lit}}" hint-placeholder-val="{{false}}"><svg class="ember" viewBox="0 0 24 30" width="34" height="43" aria-hidden="true"><path d="M12 1.5 C14.5 7.5 20 10 20 18 C20 24 16.5 28 12 28.5 C7.5 28 4 24 4 18 C4 13.5 6 11 7.5 9 C7.5 12 8.8 14 10.6 14.2 C9.6 9.6 10.4 5.4 12 1.5 Z" fill="#701F32" stroke="#C5A05A" stroke-width="1.2"></path><path d="M12 13 C13.6 16.5 16 18 16 21.5 C16 24.5 14.2 26.2 12 26.5 C9.8 26.2 8 24.5 8 21.5 C8 18.8 10.4 16.6 12 13 Z" fill="#C5A05A"></path></svg></sc-if>
+<sc-if value="{{f.unlit}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 24 30" width="34" height="43" aria-hidden="true"><path d="M12 1.5 C14.5 7.5 20 10 20 18 C20 24 16.5 28 12 28.5 C7.5 28 4 24 4 18 C4 13.5 6 11 7.5 9 C7.5 12 8.8 14 10.6 14.2 C9.6 9.6 10.4 5.4 12 1.5 Z" fill="none" stroke="#80643B" stroke-width="1.2"></path></svg></sc-if>
+</span>
+<span class="cap">{{f.label}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="g2" style="margin-top: 24px">
+<sc-for list="{{monthly}}" as="o" hint-placeholder-count="2">
+<article class="obs {{o.cls}}">
+<div class="obs-head">
+<button class="seal" type="button" aria-pressed="{{o.pressed}}" aria-label="{{o.sealLabel}}" onClick="{{o.toggle}}"><sc-if value="{{o.done}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path d="M12 1.5 C14.5 7.5 20 10 20 18 C20 24 16.5 28 12 28.5 C7.5 28 4 24 4 18 C4 13.5 6 11 7.5 9 C7.5 12 8.8 14 10.6 14.2 C9.6 9.6 10.4 5.4 12 1.5 Z" fill="#701F32"></path></svg></sc-if></button>
+<div style="flex: 1; min-width: 0">
+<p class="cap">{{o.pillar}}</p>
+<h3 class="obs-name">{{o.name}}</h3>
+<p class="obs-deed">{{o.deed}}</p>
+</div>
+</div>
+<sc-if value="{{o.done}}" hint-placeholder-val="{{false}}">
+<div class="fld"><label class="cap" for="{{o.noteId}}">Note</label><textarea id="{{o.noteId}}" class="field" rows="2" value="{{o.note}}" onChange="{{o.onNote}}" placeholder="Optional"></textarea></div>
+</sc-if>
+</article>
+</sc-for>
+</section>
+
+<section class="panel" style="margin-top: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end">
+<div style="max-width: 560px">
+<p class="cap">Second Pillar · Fortitude · Monthly</p>
+<h3 class="obs-name" style="font-size: 32px">The Detachment</h3>
+<p class="obs-deed">Spend no more than £30 per month on non-essential material possessions. Food and essentials are excluded and are not recorded here.</p>
+</div>
+<div style="text-align: right">
+<p class="cap">{{remainingCap}}</p>
+<p class="stat" style="margin: 8px 0 0">{{remainingStr}}</p>
+<p class="muted" style="margin-top: 4px">{{spentStr}} of £30.00 spent</p>
+</div>
+</div>
+<div class="meter" style="margin-top: 18px" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="{{spentNum}}" aria-label="Detachment allowance spent"><div class="meter-fill {{spendMeterCls}}" style="width: {{spendPct}}%"></div></div>
+<p class="muted" style="margin-top: 14px; font-size: 17px">The Patience: wait seven days before making a non-essential purchase.</p>
+
+<div style="margin-top: 22px">
+<sc-for list="{{purchases}}" as="p" hint-placeholder-count="2">
+<div class="row-item">
+<span class="row-date">{{p.dateStr}}</span>
+<span class="row-main">{{p.desc}}</span>
+<span class="row-amt">{{p.costStr}}</span>
+<span style="display: flex; gap: 8px">
+<button class="chip" type="button" onClick="{{p.edit}}" aria-label="{{p.editLabel}}">Edit</button>
+<button class="chip" type="button" onClick="{{p.remove}}" aria-label="{{p.removeLabel}}">Delete</button>
+</span>
+</div>
+</sc-for>
+<sc-if value="{{noPurchases}}" hint-placeholder-val="{{true}}"><p class="muted">No purchases recorded this month.</p></sc-if>
+</div>
+
+<div style="margin-top: 22px">
+<p class="cap" style="margin-bottom: 12px">{{pFormTitle}}</p>
+<div class="form-row">
+<div class="fld" style="flex: 3 1 240px"><label class="cap" for="p-desc">Description</label><input id="p-desc" class="field" type="text" value="{{pDesc}}" onChange="{{setPDesc}}"></div>
+<div class="fld" style="flex: 1 1 120px"><label class="cap" for="p-cost">Cost (£)</label><input id="p-cost" class="field" type="number" min="0" step="0.01" inputmode="decimal" value="{{pCost}}" onChange="{{setPCost}}"></div>
+<div class="fld" style="flex: 1 1 160px"><label class="cap" for="p-date">Date</label><input id="p-date" class="field" type="date" value="{{pDateVal}}" onChange="{{setPDate}}"></div>
+<button class="btn btn-solid" type="button" onClick="{{savePurchase}}">{{pSaveBtn}}</button>
+<sc-if value="{{pEditing}}" hint-placeholder-val="{{false}}"><button class="btn" type="button" onClick="{{cancelPurchase}}">Cancel</button></sc-if>
+</div>
+<sc-if value="{{pHasErr}}" hint-placeholder-val="{{false}}"><p class="err" role="alert">{{pErr}}</p></sc-if>
+</div>
+</section>
+
+<div class="sec">
+<p class="sec-num">V</p>
+<h2 class="sec-title">The Longer Cycles</h2>
+<p class="sec-sub">The Mastery, kept by the quarter. The Pilgrimage, kept by the year.</p>
+</div>
+
+<section class="g2">
+<div class="panel {{masteryCls}}" style="display: flex; flex-direction: column; gap: 14px">
+<p class="cap">Fourth Pillar · Ascension · {{quarterLabel}}</p>
+<h3 class="obs-name" style="font-size: 32px; margin: 0">The Mastery</h3>
+<p class="obs-deed">Select and pursue a meaningful long-term skill.</p>
+<div class="fld"><label class="cap" for="m-skill">Chosen skill</label><input id="m-skill" class="field" type="text" value="{{mSkill}}" onChange="{{onMSkill}}"></div>
+<div class="fld"><label class="cap" for="m-obj">Objectives</label><textarea id="m-obj" class="field" rows="3" value="{{mObjectives}}" onChange="{{onMObjectives}}"></textarea></div>
+<div class="fld"><label class="cap" for="m-prog">Progress</label><textarea id="m-prog" class="field" rows="4" value="{{mProgress}}" onChange="{{onMProgress}}"></textarea></div>
+<button class="btn {{mBtnCls}}" type="button" aria-pressed="{{mPressed}}" onClick="{{toggleMastery}}" style="align-self: flex-start">{{mBtn}}</button>
+</div>
+<div class="panel {{pilgrimCls}}" style="display: flex; flex-direction: column; gap: 14px">
+<p class="cap">Sacred Ritual · Annually · {{yearLabel}}</p>
+<h3 class="obs-name" style="font-size: 32px; margin: 0">❖ The Pilgrimage</h3>
+<p class="obs-deed">Undertake a meaningful journey, expedition or personal challenge. Return with a story, a lesson or a changed perspective.</p>
+<div class="fld"><label class="cap" for="pg-name">Journey or challenge</label><input id="pg-name" class="field" type="text" value="{{pgName}}" onChange="{{onPgName}}"></div>
+<div class="fld"><label class="cap" for="pg-when">When</label><input id="pg-when" class="field" type="text" value="{{pgWhen}}" onChange="{{onPgWhen}}" placeholder="Dates or season"></div>
+<div class="fld"><label class="cap" for="pg-details">Details and preparation</label><textarea id="pg-details" class="field" rows="3" value="{{pgDetails}}" onChange="{{onPgDetails}}"></textarea></div>
+<div class="fld"><label class="cap" for="pg-return">On returning: the story, lesson or changed perspective</label><textarea id="pg-return" class="field" rows="3" value="{{pgReturn}}" onChange="{{onPgReturn}}"></textarea></div>
+<button class="btn {{pgBtnCls}}" type="button" aria-pressed="{{pgPressed}}" onClick="{{togglePilgrimage}}" style="align-self: flex-start">{{pgBtn}}</button>
+</div>
+</section>
+
+<div class="sec">
+<p class="sec-num">VI</p>
+<h2 class="sec-title">The Temperance</h2>
+<p class="sec-sub">Resist excess in food and drink; consume no more than 14 units of alcohol per week.</p>
+</div>
+
+<section class="panel">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end">
+<div>
+<p class="cap">Week commencing {{weekLabel}}</p>
+<p class="stat" style="margin: 10px 0 0">{{unitsStr}} <span class="unit">/ 14 units</span></p>
+</div>
+<p class="muted" style="text-align: right">{{unitsMsg}}</p>
+</div>
+<div class="meter" style="margin-top: 16px" role="progressbar" aria-valuemin="0" aria-valuemax="14" aria-valuenow="{{unitsNum}}" aria-label="Alcohol units this week"><div class="meter-fill {{unitsMeterCls}}" style="width: {{unitsPct}}%"></div></div>
+
+<div style="margin-top: 22px">
+<sc-for list="{{drinks}}" as="d" hint-placeholder-count="2">
+<div class="row-item">
+<span class="row-date">{{d.dateStr}}</span>
+<span class="row-main">{{d.name}} <span class="det">{{d.detail}}</span></span>
+<span class="row-amt">{{d.unitsStr}} u</span>
+<button class="chip" type="button" onClick="{{d.remove}}" aria-label="{{d.removeLabel}}">Delete</button>
+</div>
+</sc-for>
+<sc-if value="{{noDrinks}}" hint-placeholder-val="{{true}}"><p class="muted">No drinks recorded this week.</p></sc-if>
+</div>
+
+<div style="margin-top: 24px">
+<p class="cap" style="margin-bottom: 12px">Record a drink</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px">
+<sc-for list="{{presets}}" as="pr" hint-placeholder-count="4">
+<button class="chip" type="button" onClick="{{pr.apply}}">{{pr.label}}</button>
+</sc-for>
+</div>
+<div class="form-row">
+<div class="fld" style="flex: 3 1 220px"><label class="cap" for="d-name">Drink</label><input id="d-name" class="field" type="text" value="{{dName}}" onChange="{{setDName}}"></div>
+<div class="fld" style="flex: 1 1 110px"><label class="cap" for="d-ml">Volume (ml)</label><input id="d-ml" class="field" type="number" min="0" step="1" inputmode="numeric" value="{{dMl}}" onChange="{{setDMl}}"></div>
+<div class="fld" style="flex: 1 1 100px"><label class="cap" for="d-abv">ABV (%)</label><input id="d-abv" class="field" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="{{dAbv}}" onChange="{{setDAbv}}"></div>
+<div class="fld" style="flex: 1 1 110px"><label class="cap" for="d-units">Units</label><input id="d-units" class="field" type="number" min="0" step="0.1" inputmode="decimal" value="{{dUnits}}" onChange="{{setDUnits}}" placeholder="{{dUnitsPh}}"></div>
+<div class="fld" style="flex: 1 1 160px"><label class="cap" for="d-date">Date</label><input id="d-date" class="field" type="date" value="{{dDateVal}}" onChange="{{setDDate}}"></div>
+<button class="btn btn-solid" type="button" onClick="{{addDrink}}">Record</button>
+</div>
+<p class="muted" style="margin-top: 10px; font-size: 17px">{{dCalcMsg}}</p>
+<sc-if value="{{dHasErr}}" hint-placeholder-val="{{false}}"><p class="err" role="alert">{{dErr}}</p></sc-if>
+</div>
+</section>
+
+<div class="sec">
+<p class="sec-num">VII</p>
+<h2 class="sec-title">The Standing Observances</h2>
+<p class="sec-sub">Kept always, and therefore not counted.</p>
+</div>
+
+<section class="g3">
+<sc-for list="{{standing}}" as="s" hint-placeholder-count="5">
+<div class="obs" style="gap: 6px">
+<p class="cap">{{s.pillar}}</p>
+<h3 class="obs-name" style="margin: 0">{{s.name}}</h3>
+<p class="obs-deed">{{s.deed}}</p>
+</div>
+</sc-for>
+</section>
+
+<footer style="text-align: center; margin-top: 96px">
+<div class="orn" aria-hidden="true"><span class="orn-line"></span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2 L15 12 L12 22 L9 12 Z" fill="#C5A05A"></path><path d="M2 12 L12 9.5 L22 12 L12 14.5 Z" fill="#80643B"></path></svg><span class="orn-line orn-line-r"></span></div>
+<p class="quote" style="font-size: 24px; margin-top: 22px">The worth of iron is not determined by the absence of tarnish, nor the worth of a flame by how brightly it burns on a single night.</p>
+<p class="attrib" style="margin-top: 28px">❦ The forge is not cold ❦</p>
+</footer>
+
+</div>
+</main>
+</div>
+</template>
+<div id="app"></div>
+<noscript><p style="color:#E8DCC4;font-family:Georgia,serif;text-align:center;padding:40px">The Flamekeeper's Ledger needs JavaScript. <a href="doctrine.html">Read the Doctrine</a>.</p></noscript>
+<script>try{if(localStorage.getItem("iron-flame-ground")==="Bright vellum")document.querySelectorAll(".root").forEach(function(r){r.classList.add("g-vellum")})}catch(e){}</script>
+<script type="module" src="assets/ledger.js"></script>
+</body>
+</html>
